@@ -1170,9 +1170,10 @@ body.showmode #rr-again,body.showmode #again,body.showmode #gr-again,body.showmo
 .dbrisk{margin:6px 0 0;color:#ff8a95}
 @media(prefers-reduced-motion:reduce){.dbslot.risk{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a.brand{color:inherit;text-decoration:none;border-radius:8px;outline-offset:4px;transition:opacity .15s}a.brand:hover{opacity:.85}a.brand:hover .mark{transform:rotate(-8deg) scale(1.06)}a.brand .mark{transition:transform .2s ease}a.brand:focus-visible{outline:2px solid #c8102e}
 </style></head><body>
 <header class="bar"><div class="wrap">
-  <div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3l5 9h10l5-9-1 12a9 9 0 0 1-18 0z" fill="#c8102e"/><path d="M12 18l4 4 4-4" fill="none" stroke="#16171b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Devil's Plan</div>
+  <a class="brand" href="./" id="brandlnk" title="Torna al menu dei giochi" aria-label="Devil's Plan, torna al menu dei giochi"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 3l5 9h10l5-9-1 12a9 9 0 0 1-18 0z" fill="#c8102e"/><path d="M12 18l4 4 4-4" fill="none" stroke="#16171b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Devil's Plan</a>
   <span class="chip hide" id="roomchip">Stanza <b id="roomcode"></b><button class="sm ghost" id="copycode" title="Copia un messaggio con il link e il codice, da mandare agli amici">Copia invito</button></span>
   <span class="chip hide" id="showchip"></span><span class="chip hide" id="livebadge"><i class="ldot"></i>Spettatore</span><button class="sm ghost hide" id="regia" aria-pressed="false" title="Mostra anche le informazioni nascoste (proiettili, regole, carte scelte), come la regia dello show">Vista regia: no</button>
   <a class="sm ghost btnlink" id="openstream" href="#stream" target="_blank" rel="noopener" title="Apre una seconda scheda da catturare in streaming: mostra la partita come spettatore, senza le tue informazioni private">Vista stream ↗</a>
@@ -2044,6 +2045,7 @@ function leave(){S.show=null;S.showMode=false;document.body.classList.remove('sh
 {const dl=$('rulesdlg');$('rulesbtn').onclick=()=>{const det=$('s-'+S.game)&&$('s-'+S.game).querySelector('details.help');if(!det)return;$('rdtitle').textContent=det.querySelector('summary').textContent;$('rdbody').innerHTML=det.querySelector('.helpgrid').outerHTML;try{dl.showModal()}catch(e){dl.setAttribute('open','')}};
   $('rdclose').onclick=()=>dl.close();$('rdintro').onclick=()=>{dl.close();playIntro(S.game)};dl.addEventListener('click',e=>{if(e.target===dl)dl.close()})}
 $('tomenu').onclick=()=>{if(inPlay(S.G)&&S.code&&S.isHost)toast('Hai chiuso la stanza: gli altri resteranno senza arbitro.','bad');leave()};
+$('brandlnk').addEventListener('click',e=>{e.preventDefault();const t=$('tomenu');if(t&&!t.classList.contains('hide'))t.click();else window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 const LINK='https://claude.ai/artifact/GurnZp3ENqmyF5z9B5gEKa';
 /* pubblicata su un sito (per esempio GitHub Pages): l'invito porta direttamente alla stanza */
 const WEB=/^https?:$/.test(location.protocol)&&!/claude(usercontent)?\.(ai|com)$/.test(location.hostname);
