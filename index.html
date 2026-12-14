@@ -685,7 +685,6 @@ body.showmode #rr-again,body.showmode #again,body.showmode #gr-again,body.showmo
 @media(max-width:700px){.nlay.nolog{grid-template-areas:"main" "pl"}}
 
 /* pannelli richiudibili */
-.clp{position:relative}
 .clbtn{position:absolute;top:8px;right:8px;z-index:4;width:26px;height:26px;min-height:0;padding:0;display:grid;place-items:center;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--mute);opacity:.6;cursor:pointer;box-shadow:none;transition:opacity .15s,background .15s,border-color .15s}
 .clbtn:hover,.clbtn:focus-visible{opacity:1;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#fff}
 .clbtn svg{transition:transform .2s ease}
@@ -740,6 +739,17 @@ body.showmode #rr-again,body.showmode #again,body.showmode #gr-again,body.showmo
 @media(min-width:1001px){.mglay:not(:has(.mgside>.card:not(.clx))){column-gap:0}}
 @media(min-width:1181px){.nlay:has(>.npl.clx):has(>.nann.clx),.nlay.nolog:has(>.npl.clx){column-gap:0}#s-m13 .m13lay:has(>.m13pl.clx):has(>.m13ann.clx){column-gap:0}}
 @media(min-width:1001px) and (max-width:1180px){.mgside>.clside.clx>.clbtn svg{transform:rotate(-90deg)}.mgside>.clside:not(.clx)>.clbtn svg{transform:none}}
+/* menu: più giochi per riga sugli schermi larghi, meno spazio vuoto ai lati */
+body:has(#s-menu:not(.hide)) .wrap{max-width:1840px}
+@media(min-width:1101px){#s-menu .games.g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}}
+@media(min-width:1500px){#s-menu .games.g3{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}}
+a.brand{white-space:nowrap;flex-shrink:0}
+@media(max-width:480px){a.brand{font-size:16px;gap:6px}a.brand .mark{width:20px;height:20px}}
+@media(max-width:380px){a.brand{font-size:0;gap:0}a.brand .mark{width:24px;height:24px}}
+
+/* il tasto dei pannelli ha bisogno di un genitore posizionato: i pannelli laterali restano sticky su schermo largo */
+.clp:not(.npl):not(.nann):not(.m13pl):not(.m13ann){position:relative}
+@media(max-width:1180px){.npl.clp,.nann.clp,.m13pl.clp,.m13ann.clp{position:relative;top:auto}}
 /* ---- Salvadanaio ---- */
 .svroom{display:grid;gap:12px;border-radius:16px;border:1px solid var(--line);padding:16px;background:radial-gradient(ellipse at 50% -10%,#3a2f1d,#18161a 70%)}
 .svban{min-height:92px;display:grid;place-items:center}
@@ -1054,6 +1064,12 @@ body.showmode #rr-again,body.showmode #again,body.showmode #gr-again,body.showmo
 .clpool{margin-top:12px;display:grid;gap:6px}.clpool small{color:var(--mute)}.clpool>div{display:flex;flex-wrap:wrap;gap:4px}
 .clpl{display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 6px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,#25252a);font:700 12px/1 IBM Plex Sans,sans-serif;border:1px solid var(--c)}.clpl i{font-style:normal;font-weight:500;color:var(--mute)}.clpl.gone{opacity:.3}
 .buzz.sm{width:74px;height:74px;font-size:12px}
+.clhead{animation:clpulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes clpulse{50%{transform:scale(1.25);opacity:.75}}
+.clk.wip{box-shadow:0 0 0 3px rgba(255,255,255,.35)}.clk.todo{opacity:.45}
+.clprog{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.clprog b{font:600 13px IBM Plex Sans,sans-serif;white-space:nowrap}
+.clbar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.clbar i{display:block;height:100%;background:#3fae73;border-radius:inherit;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.clhead{animation:none}}
 /* ---- Semaforo delle equazioni ---- */
 .sestage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-radius:16px;border:1px solid var(--line);padding:16px;background:radial-gradient(ellipse at 50% 0,#2a2d35,#121316 78%)}
 .secol{display:grid;gap:6px;align-content:start}
@@ -1778,7 +1794,7 @@ a.brand{color:inherit;text-decoration:none;border-radius:8px;outline-offset:4px;
     <div><p>Ci sono 28 calamite colorate: due per ogni lettera dalla A alla N. Su alcuni tabelloni ci sono già coppie fisse e muri. Il primo giocatore posiziona una calamita, poi a turno ognuno ne posiziona due di colori diversi.</p></div>
     <div><p>Dopo ogni turno deve restare possibile collegare ogni coppia dello stesso colore con un percorso di caselle vicine lungo almeno 6 caselle (calamite comprese), senza che i percorsi si incrocino o si sovrappongano. Anche una calamita rimasta da sola deve poter essere collegata alla sua compagna in futuro.</p></div>
     <div><p>Se pensi che la mossa dell'avversario abbia reso impossibile collegare tutto, al tuo turno dichiara «impossibile»: l'avversario deve dimostrare tutti i collegamenti, aggiungendo le compagne mancanti. Se ci riesce prende lui il punto, altrimenti lo prendi tu.</p></div>
-    <div><p>Chi non posiziona in tempo perde il round. Si gioca su 5 tabelloni: vince chi arriva per primo a 3 punti. Chi perde un round decide chi inizia il successivo.</p></div>
+    <div><p>Chi non posiziona in tempo perde il round. Ogni partita pesca 5 tabelloni diversi da una raccolta di 26: vince chi arriva per primo a 3 punti. Chi perde un round decide chi inizia il successivo.</p></div>
   </div></details>
 </section>
 <!-- SEMAFORO DELLE EQUAZIONI -->
@@ -2318,6 +2334,8 @@ $('mmart').innerHTML='<g transform="translate(160 120)"><path d="M0-92 80-46v92L
 {let m='';for(let c=0;c<6;c++){const a=(c*60-90)*Math.PI/180;m+='<circle cx="'+(Math.cos(a)*56).toFixed(1)+'" cy="'+(Math.sin(a)*56).toFixed(1)+'" r="22" fill="'+(c===1||c===4?'#e3293f':'#0d0e10')+'" stroke="#7d818b" stroke-width="2"/>'}$('mart').innerHTML=m}
 
 function inShow(){return!!(S.G&&S.G.cfg&&S.G.cfg.show)}
+/* tra soli bot (partita da guardare) il round dura 20 secondi, non minuti */
+const mmDur=()=>G.players.every(p=>p.bot)?20000*(/fast/.test(location.hash)?0.06:1):G.cfg.dur*1000;
 const M={title:'Mercato Misterioso',maxP:12,defCfg:()=>({dur:300,tok:2,fill:8,rules:1}),
   settings:(c,host)=>[['rules','Regole',[[1,'Casuali (nuove ogni partita)'],[0,'Originali dello show']]],['dur','Durata round',[[180,'3 minuti'],[300,'5 minuti (show)'],[600,'10 minuti'],[1200,'20 minuti']]],['tok','Sbirciate a testa',[[0,'Nessuna'],[1,'1'],[2,'2'],[3,'3'],[5,'5']]],['fill','Giocatori con bot',[[4,'4'],[6,'6'],[8,'8'],[10,'10'],[12,'12']]]]
     .map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join(''),
@@ -2328,9 +2346,9 @@ let G;const g=()=>G=S.G;
 M.start=function(){g();if(![180,300,600,1200].includes(G.cfg.dur))G.cfg.dur=300;const ps=G.players.slice(0,12);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length)ps.push({pid:'bot'+b,name:BOTN[b++],bot:true});
   const rules=G.cfg.rules===0?SHOW.map((x,s)=>({k:x.k,s,p:JSON.parse(JSON.stringify(x.p)),rv:x.rv})):genRules();
   S.G=G={id:Math.random().toString(36).slice(2),phase:'play',cfg:G.cfg,round:1,rules,rs:z7(),prices:Array(N).fill(START),hist:[Array(N).fill(START)],vh:[{buy:z7(),sell:z7(),hold:z7()}],stats:{buy:z7(),sell:z7(),hold:z7()},cur:{buy:z7(),sell:z7()},hold:z7(),
-     cover:Array(N).fill(null),act:z7(),log:[],endsAt:Date.now()+G.cfg.dur*1000,result:null,
+     cover:Array(N).fill(null),act:z7(),log:[],endsAt:0,result:null,
      players:ps.map(p=>({pid:p.pid,name:p.name,bot:p.bot,cash:CASH,own:z7(),tok:G.cfg.tok,secret:false,peek:z7(),tr:z7()}))};
-  M.reset();MV.gid=null;say('Il mercato apre. Round 1 di '+LAST+'. '+(G.cfg.rules===0?'Regole originali dello show.':'Regole nuove, estratte per questa partita.'));schedBots()};
+  G.endsAt=Date.now()+mmDur();M.reset();MV.gid=null;say('Il mercato apre. Round 1 di '+LAST+'. '+(G.cfg.rules===0?'Regole originali dello show.':'Regole nuove, estratte per questa partita.'));schedBots()};
 const say=t=>G.log.push({r:G.round,t});
 const hidden=(s,r)=>{const c=G.cover[s];return!!c&&c.from<=r&&r<=c.to};
 const anySecret=()=>{for(let s=0;s<N;s++)if(hidden(s,G.round))return true;return false};
@@ -2375,7 +2393,7 @@ function endRound(){const r=G.round,old=G.prices.slice(),np=old.slice(),d=G.cur.
   G.rules.filter(x=>x.k==='breadth').forEach(x=>{let up=0,dn=0;for(let s=0;s<N;s++){if(s===x.s)continue;if(np[s]>old[s])up++;else if(np[s]<old[s])dn++}G.rs[x.s]=up>=x.p.n?1:dn>=x.p.n?-1:0});
   G.prices=np;G.hist.push(np.slice());G.stats={buy:G.cur.buy,sell:G.cur.sell,hold:G.hold.slice()};G.vh.push(G.stats);G.cur={buy:z7(),sell:z7()};G.act=z7();G.players.forEach(p=>p.tr=z7());
   if(r>=LAST)return finish();
-  G.round++;G.endsAt=Date.now()+G.cfg.dur*1000;say('Inizia il round '+G.round+'. Ecco i valori aggiornati delle azioni.');
+  G.round++;G.endsAt=Date.now()+mmDur();say('Inizia il round '+G.round+'. Ecco i valori aggiornati delle azioni.');
   if([5,10,15].includes(G.round))say('Sono state svelate alcune parti mancanti delle regole.');
   if(G.round===20)say('Ecco le ultime parole mancanti: regole complete. Da ora niente segreti né '+(inShow()?'gettoni':'sbirciate')+'.');schedBots()}
 function finish(){G.phase='over';const ord=G.players.map(p=>({p,w:worth(p)})).sort((a,b)=>b.w-a.w);
@@ -5747,12 +5765,34 @@ if(!window.__clp){window.__clp=1;
 const LET='ABCDEFGHIJKLMN'.split('');
 const LC={A:'#e3394a',B:'#f08a24',C:'#f2c230',D:'#3fae73',E:'#2f8fe0',F:'#7457f0',G:'#d14fb5',H:'#8a5a2e',I:'#2ec4c4',J:'#9acd32',K:'#ff7aa8',L:'#5a6b8c',M:'#c0a060',N:'#a0a0a8',X:'#111',Y:'#fff'};
 /* tabelloni: . libero, # muro, X/Y coppie fisse */
+/* 26 tabelloni: ogni partita li mescola */
 const BOARDS=[
  ['.......','.X...Y.','.......','.......','.Y.....','....X..','.......'],
  ['.........','.#######.','.#.....#.','.#.###.#.','.#.#.#.#.','.#.....#.','.###.###.','.........','.........'],
  ['####...','###....','##.....','#......','......#','.....##','....###'],
  ['........','........','........','........','........','........','........','........'],
- ['X.....Y','.......','.......','##.#.##','.......','.......','X.....Y']];
+ ['X.....Y','.......','.......','##.#.##','.......','.......','X.....Y'],
+ ['##...##','#.....#','.......','.......','.......','#.....#','##...##'],
+ ['........','........','..#..#..','........','........','..#..#..','........','........'],
+ ['........','........','..####..','..####..','..####..','..####..','........','........'],
+ ['###...###','###...###','###...###','.........','.........','.........','###...###','###...###','###...###'],
+ ['....####','....####','....####','....####','........','........','........','........'],
+ ['###.....','##......','#.......','........','........','.......#','......##','.....###'],
+ ['.......','.##.##.','.......','.......','.......','.##.##.','.......'],
+ ['.........','.#.#.#.#.','.........','.#.#.#.#.','.........','.#.#.#.#.','.........','.#.#.#.#.','.........'],
+ ['###..###','##....##','#......#','........','........','........','........','........'],
+ ['.......','.#####.','.....#.','.###.#.','.#...#.','.#####.','.......'],
+ ['X......','.......','..#.#..','...Y...','..#.#..','.......','Y.....X'],
+ ['........','........','..#..#..','...##...','...##...','..#..#..','........','........'],
+ ['......','......','......','......','......','......'],
+ ['X.....','......','..##..','..##..','......','.....X'],
+ ['........','........','######..','........','........','..######','........','........'],
+ ['#.......#','.........','..X...Y..','.........','....#....','.........','..Y...X..','.........','#.......#'],
+ ['###...###','#.......#','#.......#','.........','.........','.........','#.......#','#.......#','###...###'],
+ ['....#....','....#....','.........','.........','##.....##','.........','.........','....#....','....#....'],
+ ['X......','.#.#.#.','.......','.#.#.#.','.......','.#.#.#.','......X'],
+ ['##......','##......','...#....','...#....','...#....','...#....','......##','......##'],
+ ['.......','..#....','.#...#.','....#..','...#...','..#....','.......']];
 const CL={title:'Collega i colori',maxP:2,defCfg:()=>({fill:2,tTurn:90,tProve:180}),
   settings:(c,h)=>sel(c,h,[['tTurn','Tempo per turno',[[60,'1 minuto'],[90,'1 minuto e mezzo'],[180,'3 minuti (show)']]],['tProve','Tempo per la dimostrazione',[[120,'2 minuti'],[180,'3 minuti'],[300,'5 minuti (show)']]]]),
   fillText:G=>'Uno contro uno · primo a 3 punti'+(G.players.length<2?' · un bot completerà il tavolo':'')};
@@ -5760,7 +5800,7 @@ GAMES.cl=CL;
 const V={gid:null,pend:[],letter:null,paths:{},cur:null,key:null,err:null};
 CL.view=function(){Object.assign(V,{pend:[],letter:null,paths:{},cur:null,key:null,err:null})};CL.reset=CL.view;
 const key=(x,y)=>x+','+y;
-function loadBoard(i){const b=BOARDS[i%BOARDS.length],n=b.length,wall={},mags=[];b.forEach((row,y)=>row.split('').forEach((c,x)=>{if(c==='#')wall[key(x,y)]=1;else if(c==='X'||c==='Y')mags.push({l:c,x,y,fixed:1})}));return{n,wall,mags}}
+function loadBoard(i){const b=BOARDS[(G.order&&G.order.length?G.order[i%G.order.length]:i)%BOARDS.length],n=b.length,wall={},mags=[];b.forEach((row,y)=>row.split('').forEach((c,x)=>{if(c==='#')wall[key(x,y)]=1;else if(c==='X'||c==='Y')mags.push({l:c,x,y,fixed:1})}));return{n,wall,mags}}
 /* ---- risolutore: collega tutte le coppie (e le calamite singole verso una casella libera) ---- */
 function solve(B,mags,budget){const n=B.n,occ={};mags.forEach(m=>occ[key(m.x,m.y)]=m.l);const used={};let nodes=0;
   const free=(x,y)=>x>=0&&y>=0&&x<n&&y<n&&!B.wall[key(x,y)]&&!used[key(x,y)];
@@ -5789,12 +5829,12 @@ function checkProof(B,mags,paths,adds){const all=mags.concat(adds||[]),n=B.n,byL
     for(let i=0;i<p.length;i++){const[x,y]=p[i],k=key(x,y);if(x<0||y<0||x>=n||y>=n||B.wall[k])return'Il percorso di '+l+' esce dal tabellone.';if(used[k])return'I percorsi si sovrappongono.';if(occ[k]&&occ[k]!==l)return'Il percorso di '+l+' passa su un\'altra calamita.';used[k]=1;
       if(i&&Math.abs(x-p[i-1][0])+Math.abs(y-p[i-1][1])!==1)return'Il percorso di '+l+' salta delle caselle.'}}return null}
 CL.start=function(){g();G.cfg.fill=2;const ps=shuffle(seat(2).slice(0,2));
-  S.G=G={id:gidN(),phase:'play',cfg:G.cfg,round:0,bi:0,B:null,mags:[],stage:'turn',turn:null,first:0,lastBy:null,need:1,prover:null,proof:null,rw:null,log:[],endsAt:0,botAt:{},result:null,seq:0,
+  S.G=G={id:gidN(),phase:'play',cfg:G.cfg,round:0,bi:0,order:shuffle(BOARDS.map((_,i)=>i)),draft:null,bplan:null,B:null,mags:[],stage:'turn',turn:null,first:0,lastBy:null,need:1,prover:null,proof:null,rw:null,log:[],endsAt:0,botAt:{},result:null,seq:0,
     players:ps.map(p=>({pid:p.pid,name:p.name,bot:p.bot,pts:0}))};
   CL.view();V.gid=G.id;say('Collega i colori: '+G.players[0].name+' contro '+G.players[1].name+'. Lancio della moneta: inizia '+G.players[0].name+'.');newRound(0)};
 CL.remaining=remOf;CL.resume=function(){g();V.gid=null;plan()};
 const opp=pid=>G.players.find(p=>p.pid!==pid);
-function newRound(firstI){G.round++;G.B=loadBoard(G.bi++);G.mags=G.B.mags.slice();G.lastBy=null;G.prover=null;G.proof=null;G.rw=null;G.turn=G.players[firstI].pid;G.need=1;G.stage='turn';setT(G.cfg.tTurn);
+function newRound(firstI){G.round++;G.B=loadBoard(G.bi++);G.mags=G.B.mags.slice();G.lastBy=null;G.prover=null;G.proof=null;G.rw=null;G.draft=null;G.bplan=null;G.turn=G.players[firstI].pid;G.need=1;G.stage='turn';setT(G.cfg.tTurn);
   say('Round '+G.round+': nuovo tabellone. '+P(G.turn).name+' posiziona la prima calamita.');plan()}
 function plan(){G.botAt={};const now=Date.now();let p=null;if(G.stage==='turn')p=P(G.turn);else if(G.stage==='prove')p=P(G.prover);else if(G.stage==='pick')p=P(G.picker);if(p&&p.bot)G.botAt[p.pid]=now+rnd(1800,4200)*SP}
 const placedCount=l=>G.mags.filter(m=>m.l===l).length;
@@ -5804,14 +5844,32 @@ function place(p,list){if(list.length!==G.need)return'Devi posizionare '+(G.need
   if(list.length===2&&list[0].x===list[1].x&&list[0].y===list[1].y)return'Due calamite sulla stessa casella.';
   list.forEach(m=>G.mags.push({l:m.l,x:m.x,y:m.y}));G.seq++;G.lastSeq=G.seq;G.lastPl=list.map(m=>key(m.x,m.y));say(p.name+' posiziona '+list.map(m=>m.l).join(' e ')+'.');
   G.lastBy=p.pid;G.turn=opp(p.pid).pid;G.need=2;setT(G.cfg.tTurn);plan()}
-function challenge(p){G.prover=G.lastBy;G.challenger=p.pid;G.stage='prove';setT(G.cfg.tProve);say(p.name+' dichiara: impossibile! '+P(G.prover).name+' deve dimostrare che tutti i colori si possono collegare.');plan()}
-function judge(ok,proof){const w=ok?P(G.prover):P(G.challenger);w.pts++;G.rw=w.pid;G.proof=proof||null;say(ok?P(G.prover).name+' dimostra i collegamenti: +1 punto.':P(G.prover).name+' non riesce a dimostrarlo: +1 punto a '+P(G.challenger).name+'.');G.stage='rev';setT(8);G.botAt={}}
+function challenge(p){G.prover=G.lastBy;G.challenger=p.pid;G.stage='prove';G.draft={};G.bplan=null;setT(G.cfg.tProve);say(p.name+' dichiara: impossibile! '+P(G.prover).name+' deve dimostrare che tutti i colori si possono collegare.');plan()}
+function judge(ok,proof){const w=ok?P(G.prover):P(G.challenger);w.pts++;G.rw=w.pid;G.proof=proof||(ok?null:{paths:G.draft||{},adds:[],failed:1});G.draft=null;G.bplan=null;say(ok?P(G.prover).name+' dimostra i collegamenti: +1 punto.':P(G.prover).name+' non riesce a dimostrarlo: +1 punto a '+P(G.challenger).name+'.');G.stage='rev';setT(8);G.botAt={}}
 function lose(p,why){const w=opp(p.pid);w.pts++;G.rw=w.pid;say(why+' +1 punto a '+w.name+'.');G.stage='rev';setT(6);G.botAt={}}
 function finish(){const rl=G.players.slice().sort((a,b)=>b.pts-a.pts);G.result=rl.map((p,i)=>({pid:p.pid,name:p.name,pts:p.pts,out:i===1}));G.phase='over';G.stage='over';G.botAt={};say(rl[0].name+' vince Collega i colori.')}
+
+/* percorso in bozza ricevuto dal dimostratore: solo celle valide, niente oggetti strani */
+function cleanPaths(ps){const o={},n=G.B.n;if(!ps||typeof ps!=='object')return o;for(const l in ps){if(!/^[A-NXY]$/.test(l)||!Array.isArray(ps[l]))continue;o[l]=ps[l].slice(0,n*n).filter(c=>Array.isArray(c)&&c[0]>=0&&c[1]>=0&&c[0]<n&&c[1]<n).map(c=>[c[0]|0,c[1]|0])}return o}
+const byLetter=()=>{const o={};G.mags.forEach(m=>(o[m.l]=o[m.l]||[]).push(m));return o};
+function pathDone(l,p,ms){if(!p||p.length<6)return false;const e=p[p.length-1];if(ms.length===1)return!G.mags.some(m=>m.x===e[0]&&m.y===e[1]);return ms.some(m=>m.x===e[0]&&m.y===e[1])&&!(p[0][0]===e[0]&&p[0][1]===e[1])}
+/* tentativo del bot quando non esiste soluzione: collega quello che riesce, uno alla volta, finché resta bloccato */
+function partialTry(){const n=G.B.n,used={},paths={},byL=byLetter();G.mags.forEach(m=>used[key(m.x,m.y)]=m.l);const D=[[1,0],[-1,0],[0,1],[0,-1]];
+  for(const l of shuffle(Object.keys(byL))){const ms=byL[l],a=ms[0],b=ms[1];const prev={},q=[[a.x,a.y]];prev[key(a.x,a.y)]=null;let end=null;
+    while(q.length&&!end){const[x,y]=q.shift();for(const[dx,dy]of D){const X=x+dx,Y=y+dy,k=key(X,Y);if(X<0||Y<0||X>=n||Y>=n||G.B.wall[k]||k in prev)continue;
+        if(b&&X===b.x&&Y===b.y){prev[k]=key(x,y);end=k;break}if(used[k])continue;prev[k]=key(x,y);q.push([X,Y])}}
+    if(!end){const k0=Object.keys(prev);if(k0.length>1){let k=k0[Math.min(k0.length-1,2+Math.floor(Math.random()*4))];const p=[];while(k){p.unshift(k.split(',').map(Number));k=prev[k]}paths[l]=p}continue}
+    const p=[];let k=end;while(k){p.unshift(k.split(',').map(Number));k=prev[k]}paths[l]=p;p.forEach(c=>{const kk=key(c[0],c[1]);if(!used[kk])used[kk]=l})}
+  return paths}
+function botProveStep(p){const pl=G.bplan;if(!pl)return;
+  if(pl.i<pl.steps.length){const k=Math.min(pl.steps.length,pl.i+(pl.steps.length>70?2:1));for(;pl.i<k;pl.i++){const[l,x,y]=pl.steps[pl.i];(G.draft[l]=G.draft[l]||[]).push([x,y])}
+    G.botAt[p.pid]=Date.now()+(pl.i>=pl.steps.length?900:rnd(170,300))*SP;return}
+  if(pl.ok)judge(true,{paths:pl.paths,adds:pl.adds});else judge(false,{paths:G.draft,adds:[],failed:1})}
 CL.apply=function(pid,a){g();if(!G||G.phase!=='play')return;const p=P(pid);if(!p)return;
   if(a.t==='place'){if(G.stage!=='turn'||G.turn!==pid)return'Non è il tuo turno.';return place(p,(a.m||[]).slice(0,2).map(m=>({l:String(m.l),x:m.x|0,y:m.y|0})))}
   if(a.t==='chal'){if(G.stage!=='turn'||G.turn!==pid||!G.lastBy)return'Non puoi dichiarare l\'impossibilità adesso.';challenge(p);return}
   if(a.t==='proof'){if(G.stage!=='prove'||G.prover!==pid)return;const adds=(a.adds||[]).map(m=>({l:String(m.l),x:m.x|0,y:m.y|0})),paths=a.paths||{};const e=checkProof(G.B,G.mags,paths,adds);if(e)return e;judge(true,{paths,adds});return}
+  if(a.t==='draft'){if(G.stage!=='prove'||G.prover!==pid)return;G.draft=cleanPaths(a.paths);return}
   if(a.t==='giveup'){if(G.stage!=='prove'||G.prover!==pid)return;judge(false);return}
   if(a.t==='first'){if(G.stage!=='pick'||G.picker!==pid)return;newRound(G.players.findIndex(q=>q.pid===(a.me?pid:opp(pid).pid)));return}};
 CL.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost)return;const now=Date.now();
@@ -5825,8 +5883,12 @@ CL.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost)return;
 /* ---- bot ---- */
 function botAct(p){
   if(G.stage==='pick'){CL.apply(p.pid,{t:'first',me:Math.random()<.5});return}
-  if(G.stage==='prove'){const s=solve(G.B,G.mags,220000);if(!s){judge(false);return}const adds=[],paths={};for(const l in s){paths[l]=s[l];const ms=G.mags.filter(m=>m.l===l);if(ms.length===1){const e=s[l][s[l].length-1];adds.push({l,x:e[0],y:e[1]})}}
-    const e=checkProof(G.B,G.mags,paths,adds);judge(!e,{paths,adds});return}
+  if(G.stage==='prove'){if(G.bplan){botProveStep(p);return}
+    const s=solve(G.B,G.mags,220000);let paths={},adds=[],ok=false;
+    if(s){for(const l in s){paths[l]=s[l];const ms=G.mags.filter(m=>m.l===l);if(ms.length===1){const e=s[l][s[l].length-1];adds.push({l,x:e[0],y:e[1]})}}ok=!checkProof(G.B,G.mags,paths,adds)}
+    if(!ok)paths=partialTry();
+    const steps=[];for(const l in paths)paths[l].forEach(([x,y])=>steps.push([l,x,y]));
+    G.draft={};G.bplan={steps,i:0,ok,paths,adds};G.botAt[p.pid]=Date.now()+500*SP;return}
   if(G.stage==='turn'){if(G.lastBy){const s=solve(G.B,G.mags,60000);if(s===null){challenge(p);return}}
     const freeC=[];for(let y=0;y<G.B.n;y++)for(let x=0;x<G.B.n;x++)if(empty(x,y))freeC.push([x,y]);const avail=LET.filter(l=>placedCount(l)<2);
     if(freeC.length<G.need||avail.length<G.need){if(G.lastBy){challenge(p);return}lose(p,p.name+' non può posizionare:');return}
@@ -5835,18 +5897,20 @@ function botAct(p){
       const cs=shuffle(freeC.slice()).slice(0,G.need);const list=ls.map((l,i)=>({l,x:cs[i][0],y:cs[i][1]}));const s=solve(G.B,G.mags.concat(list),20000);if(s){best=list;if(Math.random()<.5)break}}
     if(!best){const cs=shuffle(freeC.slice());best=avail.slice(0,G.need).map((l,i)=>({l,x:cs[i][0],y:cs[i][1]}))}
     place(p,best)}}
-CL.redact=C=>{C.botAt={};return C};
+CL.redact=C=>{C.botAt={};C.bplan=null;return C};
 CL.needsMe=()=>{const G=S.G;return(G.stage==='turn'&&G.turn===myPid)||(G.stage==='prove'&&G.prover===myPid)||(G.stage==='pick'&&G.picker===myPid)};
 function clk(){clkEl('cl-tt',15)}
 /* ---------- grafica ---------- */
 function boardSVG(mode){const B=G.B,n=B.n,CS=Math.min(56,Math.floor(470/n)),PD=10,w=PD*2+CS*n;let s='<svg class="clsvg" viewBox="0 0 '+w+' '+w+'" role="img" aria-label="Tabellone"><rect width="'+w+'" height="'+w+'" rx="10" fill="#2a2a31"/>';
-  const showPaths=mode==='prove'?V.paths:(G.stage==='rev'||G.phase==='over')&&G.proof?G.proof.paths:null,addsShow=mode==='prove'?Object.entries(V.paths).filter(([l,p])=>p.length&&G.mags.filter(m=>m.l===l).length===1).map(([l,p])=>({l,x:p[p.length-1][0],y:p[p.length-1][1],ghost:1})):(G.proof&&(G.stage==='rev'||G.phase==='over')?G.proof.adds.map(m=>({...m,ghost:1})):[]);
+  const live=mode==='prove'?V.paths:G.stage==='prove'?(G.draft||{}):null,showPaths=live||((G.stage==='rev'||G.phase==='over')&&G.proof?G.proof.paths:null),addsShow=live?Object.entries(live).filter(([l,p])=>p.length>1&&G.mags.filter(m=>m.l===l).length===1).map(([l,p])=>({l,x:p[p.length-1][0],y:p[p.length-1][1],ghost:1})):(G.proof&&(G.stage==='rev'||G.phase==='over')?(G.proof.adds||[]).map(m=>({...m,ghost:1})):[]);
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const wl=B.wall[key(x,y)];s+='<rect class="clc'+(wl?' wall':'')+'" data-x="'+x+'" data-y="'+y+'" x="'+(PD+x*CS+1)+'" y="'+(PD+y*CS+1)+'" width="'+(CS-2)+'" height="'+(CS-2)+'" rx="3" fill="'+(wl?'#141418':'#e9e8ee')+'"/>'}
-  if(showPaths)for(const l in showPaths){const p=showPaths[l];if(!p||p.length<2)continue;s+='<polyline points="'+p.map(([x,y])=>(PD+x*CS+CS/2)+','+(PD+y*CS+CS/2)).join(' ')+'" fill="none" stroke="'+(l==='Y'?'#9a9aa8':LC[l])+'" stroke-width="'+(CS*.32)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>'}
+  if(showPaths)for(const l in showPaths){const p=showPaths[l];if(!p||p.length<2)continue;s+='<polyline points="'+p.map(([x,y])=>(PD+x*CS+CS/2)+','+(PD+y*CS+CS/2)).join(' ')+'" fill="none" stroke="'+(l==='Y'?'#9a9aa8':LC[l])+'" stroke-width="'+(CS*.32)+'" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>';if(live&&p.length){const h=p[p.length-1];s+='<circle class="clhead" cx="'+(PD+h[0]*CS+CS/2)+'" cy="'+(PD+h[1]*CS+CS/2)+'" r="'+(CS*.2)+'" fill="#fff" stroke="'+(l==='Y'?'#555':LC[l])+'" stroke-width="3"/>'}}
+  if(live)for(const l in live){const p=live[l];if(p&&p.length===1){const h=p[0];s+='<circle class="clhead" cx="'+(PD+h[0]*CS+CS/2)+'" cy="'+(PD+h[1]*CS+CS/2)+'" r="'+(CS*.44)+'" fill="none" stroke="'+(l==='Y'?'#9a9aa8':LC[l])+'" stroke-width="3"/>'}}
   const pend=mode==='place'?V.pend:[];
   G.mags.concat(pend.map(m=>({...m,pend:1}))).concat(addsShow).forEach(m=>{const cx=PD+m.x*CS+CS/2,cy=PD+m.y*CS+CS/2,r=CS*.36,fresh=G.lastPl&&G.lastPl.includes(key(m.x,m.y))&&!m.pend&&G.stage==='turn'&&V.pA!==G.lastSeq;
     s+='<g class="clm'+(m.pend?' pend':'')+(m.ghost?' ghost':'')+(fresh?' fresh':'')+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+LC[m.l]+'" stroke="'+(m.l==='Y'?'#555':'#111')+'" stroke-width="1.5"/><text x="'+cx+'" y="'+(cy+r*.38)+'" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-weight="800" font-size="'+(r*1.05)+'" fill="'+(m.l==='Y'||m.l==='C'?'#111':'#fff')+'">'+m.l+'</text></g>'});
   return s+'</svg>'}
+let dT=0;function pushDraft(){clearTimeout(dT);dT=setTimeout(()=>{if(S.G&&S.G.stage==='prove'&&S.G.prover===myPid)act({t:'draft',paths:V.paths})},120)}
 function needPaths(){const byL={};G.mags.forEach(m=>(byL[m.l]=byL[m.l]||[]).push(m));return byL}
 CL.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CL.view();V.gid=G.id}
   const over=G.phase==='over',me=P(myPid),stg=G.stage,myTurn=stg==='turn'&&G.turn===myPid,proving=stg==='prove'&&G.prover===myPid;
@@ -5858,12 +5922,12 @@ CL.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CL.vie
   if(myTurn)bd.querySelectorAll('.clc:not(.wall)').forEach(c=>c.onclick=()=>{const x=+c.dataset.x,y=+c.dataset.y;if(!empty(x,y)){return}const i=V.pend.findIndex(m=>m.x===x&&m.y===y);if(i>=0){V.pend.splice(i,1);CL.render();return}
     if(!V.letter){V.err='Scegli prima una lettera.';CL.render();return}if(V.pend.length>=G.need)V.pend.shift();if(V.pend.some(m=>m.l===V.letter)){V.err='Le due calamite devono essere di colori diversi.';CL.render();return}V.pend.push({l:V.letter,x,y});V.err=null;sfx('click');CL.render()});
   if(proving)bd.querySelectorAll('.clc:not(.wall)').forEach(c=>c.onclick=()=>{const x=+c.dataset.x,y=+c.dataset.y;const l=V.cur;if(!l){V.err='Scegli il colore da collegare.';CL.render();return}const p=V.paths[l]||(V.paths[l]=[]);
-    const ms=G.mags.filter(m=>m.l===l);const k=p.findIndex(q=>q[0]===x&&q[1]===y);if(k>=0){p.splice(k+1);if(k===0&&p.length===1)p.length=0;CL.render();return}
-    if(!p.length){if(!ms.some(m=>m.x===x&&m.y===y)){V.err='Il percorso parte da una calamita '+l+'.';CL.render();return}p.push([x,y]);CL.render();return}
+    const ms=G.mags.filter(m=>m.l===l);const k=p.findIndex(q=>q[0]===x&&q[1]===y);if(k>=0){p.splice(k+1);if(k===0&&p.length===1)p.length=0;pushDraft();CL.render();return}
+    if(!p.length){if(!ms.some(m=>m.x===x&&m.y===y)){V.err='Il percorso parte da una calamita '+l+'.';CL.render();return}p.push([x,y]);pushDraft();CL.render();return}
     const[lx,ly]=p[p.length-1];if(Math.abs(lx-x)+Math.abs(ly-y)!==1){V.err='Tocca una casella vicina all\'ultima del percorso.';CL.render();return}
     const other=G.mags.find(m=>m.x===x&&m.y===y);if(other&&other.l!==l){V.err='Non si passa sopra altre calamite.';CL.render();return}
     for(const k2 in V.paths)if(k2!==l&&V.paths[k2].some(q=>q[0]===x&&q[1]===y)){V.err='Lì passa già il percorso di '+k2+'.';CL.render();return}
-    p.push([x,y]);V.err=null;sfx('tick');CL.render()});
+    p.push([x,y]);V.err=null;sfx('tick');pushDraft();CL.render()});
   $('cl-seats').innerHTML=G.players.map(p=>seatHTML(p,{cur:(stg==='turn'&&G.turn===p.pid)||(stg==='prove'&&G.prover===p.pid),right:'<span class="pen up">'+p.pts+'</span>'})).join('')
     +'<div class="clpool"><small>Calamite rimaste</small><div>'+LET.map(l=>{const n=2-placedCount(l);return'<span class="clpl'+(n?'':' gone')+'" style="--c:'+LC[l]+'">'+l+'<i>'+n+'</i></span>'}).join('')+'</div></div>';
   annRender('cl-log',t=>/impossibile/.test(t)?'boom':/dimostra i collegamenti|vince/.test(t)?'good':/^Round/.test(t)?'sep':'');
@@ -5878,8 +5942,12 @@ CL.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CL.vie
        return'<button class="clk'+(V.cur===l?' on':'')+(done?' done':'')+'" data-p="'+l+'" style="--c:'+LC[l]+(l==='Y'||l==='C'?';color:#111;text-shadow:none':'')+'">'+l+'<small>'+p.length+(ms.length===1?' · singola':'')+'</small></button>'}).join('')+'</div>'
      +(V.err?'<p class="bad small">'+esc(V.err)+'</p>':'')+'<div class="row"><button class="pri" id="cl-proof">Ho finito</button><button class="ghost" id="cl-clr" '+(V.cur?'':'disabled')+'>Cancella il percorso '+(V.cur||'')+'</button><button class="ghost" id="cl-give">Mi arrendo</button></div>'}
   else if(stg==='turn')h='<div class="phead"><h2>Tocca a '+esc(P(G.turn).name)+'</h2>'+tmr('cl-tt')+'</div><p class="mute">'+(G.need===1?'Posiziona la prima calamita.':'Posiziona due calamite oppure dichiara l\'impossibilità.')+'</p>';
-  else if(stg==='prove')h='<div class="phead"><h2>'+esc(P(G.prover).name)+' sta dimostrando</h2>'+tmr('cl-tt')+'</div><p class="mute">Se ci riesce prende il punto, altrimenti va a chi ha dichiarato l\'impossibilità.</p>';
-  else if(stg==='rev')h='<div class="phead"><h2>Punto a '+esc(P(G.rw).name)+'</h2>'+tmr('cl-tt')+'</div>'+(G.proof?'<p>Ecco i collegamenti dimostrati.</p>':'');
+  else if(stg==='prove'){const byL=needPaths(),dr=G.draft||{},ls=Object.keys(byL),dn=ls.filter(l=>pathDone(l,dr[l],byL[l])).length;
+    h='<div class="phead"><h2>'+esc(P(G.prover).name)+' sta collegando i colori</h2>'+tmr('cl-tt')+'</div><p class="mute">Segui i percorsi sul tabellone mentre li traccia. Se collega tutto prende il punto, altrimenti va a '+esc(P(G.challenger).name)+', che ha dichiarato l\'impossibilità.</p>'
+     +'<div class="clprog"><div class="clbar"><i style="width:'+(ls.length?Math.round(dn/ls.length*100):0)+'%"></i></div><b>'+dn+' su '+ls.length+' collegati</b></div>'
+     +'<div class="clpal">'+ls.map(l=>{const p=dr[l]||[],ok=pathDone(l,p,byL[l]);return'<span class="clk'+(ok?' done':p.length?' wip':' todo')+'" style="--c:'+LC[l]+(l==='Y'||l==='C'?';color:#111;text-shadow:none':'')+'">'+l+'<small>'+(ok?'✓':p.length?p.length:'–')+'</small></span>'}).join('')+'</div>'}
+  else if(stg==='rev'){let t='';if(G.proof&&!G.proof.failed)t='<p>Tutti i colori sono collegati: ecco la dimostrazione.</p>';else if(G.proof&&G.challenger){const byL=needPaths(),miss=Object.keys(byL).filter(l=>!pathDone(l,G.proof.paths[l],byL[l]));t='<p>'+(miss.length?'Non collegati: <b>'+miss.join(', ')+'</b>. Sul tabellone c\'è fin dove è arrivato '+esc(P(G.prover).name)+'.':'La dimostrazione non è stata completata in tempo.')+'</p>'}
+    h='<div class="phead"><h2>Punto a '+esc(P(G.rw).name)+'</h2>'+tmr('cl-tt')+'</div>'+t}
   else if(stg==='pick'){const mine=G.picker===myPid;h='<div class="phead"><h2>'+(mine?'Chi inizia il prossimo round?':esc(P(G.picker).name)+' decide chi inizia')+'</h2>'+tmr('cl-tt')+'</div>'+(mine?'<div class="row"><button class="pri" id="cl-f1">Inizio io</button><button id="cl-f2">Inizia l\'avversario</button></div>':'')}
   $('cl-panel').innerHTML=h;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -5887,7 +5955,7 @@ CL.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CL.vie
   $('cl-panel').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{V.letter=b.dataset.l;V.err=null;sfx('tick');CL.render()});
   $('cl-panel').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{V.cur=b.dataset.p;V.err=null;sfx('tick');CL.render()});
   on('cl-ok',()=>{sfx('coin');act({t:'place',m:V.pend})});on('cl-imp',()=>{sfx('bell');act({t:'chal'})});
-  on('cl-clr',()=>{V.paths[V.cur]=[];CL.render()});on('cl-give',()=>act({t:'giveup'}));
+  on('cl-clr',()=>{V.paths[V.cur]=[];pushDraft();CL.render()});on('cl-give',()=>act({t:'giveup'}));
   on('cl-proof',()=>{const byL=needPaths(),adds=[];for(const l in byL)if(byL[l].length===1){const p=V.paths[l];if(p&&p.length){const e=p[p.length-1];adds.push({l,x:e[0],y:e[1]})}}
     const e=checkProof(G.B,G.mags,V.paths,adds);if(e){V.err=e;sfx('bad');CL.render();return}sfx('bell');act({t:'proof',paths:V.paths,adds})});
   on('cl-f1',()=>act({t:'first',me:true}));on('cl-f2',()=>act({t:'first',me:false}));
