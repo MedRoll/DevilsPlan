@@ -771,7 +771,7 @@ a.brand{white-space:nowrap;flex-shrink:0}
 .svtable{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
 .svst{display:grid;gap:0;justify-items:center;padding:10px 8px 12px;border-radius:14px;background:linear-gradient(#2b2620,#1d1a17);border:1px solid #3d352a;transition:border-color .2s,box-shadow .2s}
 .svst.me{border-color:#4d4396}
-.svst.act{border-color:var(--vio);box-shadow:0 0 0 3px rgba(116,87,240,.25)}
+.svst.turn{border-color:var(--vio);box-shadow:0 0 0 3px rgba(116,87,240,.25)}
 .svst.est{border-color:#e3293f;box-shadow:0 0 0 3px rgba(227,41,63,.22)}
 .svwho{display:flex;align-items:center;gap:7px;max-width:100%;margin-bottom:6px}.svwho .av{width:24px;height:24px;font-size:11px}
 .svwho b{font:600 13px/1.2 IBM Plex Sans,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -800,6 +800,28 @@ a.brand{white-space:nowrap;flex-shrink:0}
 .svcrow.ok{box-shadow:inset 3px 0 0 #3fae73}.svcrow.no{box-shadow:inset 3px 0 0 #e3293f}
 .svcrow .svstep{background:#33363e;padding:4px 8px}.svcrow .svstep>span{min-width:0}
 @media(max-width:520px){.svtable{grid-template-columns:repeat(2,minmax(0,1fr))}.svin .add{font-size:32px}.svpad{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* tavolo tondo: i giocatori seduti in cerchio, al centro l'ultimo inserimento */
+@media(min-width:761px){
+  .svroom{position:relative;display:block;padding:0;aspect-ratio:16/10.5;min-height:650px;max-height:800px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#2c2419 0%,#1b1815 55%,#141215 100%)}
+  .svroom::before{content:'';position:absolute;left:50%;top:50%;width:54%;height:42%;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(ellipse at 50% 38%,#2f6450 0%,#1f4a3b 55%,#173a2e 100%);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.05),inset 0 10px 40px rgba(0,0,0,.45),0 0 0 13px #6a4a2b,0 0 0 15px #3e2a17,0 0 0 16px #8a6438,0 26px 60px rgba(0,0,0,.65)}
+  .svroom::after{content:'';position:absolute;left:50%;top:50%;width:42%;height:30%;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(230,200,140,.16);pointer-events:none}
+  .svban{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;min-height:0;width:min(330px,42%)}
+  .svban:empty{display:none}
+  .svlast,.svrev{background:rgba(12,22,18,.72);border-color:rgba(230,200,140,.28);backdrop-filter:blur(2px)}
+  .svrev{flex-wrap:wrap;justify-content:center;text-align:center}
+  .svtable{position:absolute;inset:0;display:block;z-index:3;pointer-events:none}
+  .svst{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(122px,10.5vw,150px);pointer-events:auto;padding:8px 8px 10px;
+    background:linear-gradient(#2d2720,#1c1915);box-shadow:0 10px 24px rgba(0,0,0,.5);transition:left .4s,top .4s,border-color .2s,box-shadow .2s}
+  .svst.turn{box-shadow:0 0 0 3px rgba(116,87,240,.35),0 10px 24px rgba(0,0,0,.5)}
+  .svst.est{box-shadow:0 0 0 3px rgba(227,41,63,.35),0 10px 24px rgba(0,0,0,.5)}
+  .svst .svsh{height:56px}.svst .svsh.top{margin-bottom:8px}
+  .svst .svpig .pig{width:62px}
+  .svst .svpts{margin-top:8px;font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.svst{transition:none}}
 /* ---- Bingo all'asta ---- */
 .baurns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-radius:16px;border:1px solid var(--line);padding:16px;background:radial-gradient(ellipse at 50% -10%,#2f2a4a,#17171c 75%)}
 .baurn{display:grid;justify-items:center;gap:8px;padding:14px 10px;border-radius:14px;background:linear-gradient(#24242b,#1b1b20);border:1px solid #34343c;border-top:4px solid var(--sc);min-height:200px;align-content:start}
@@ -1185,6 +1207,9 @@ a.brand{white-space:nowrap;flex-shrink:0}
 @keyframes dbrisk{50%{box-shadow:inset 0 0 0 2px #ff5a6a,0 0 10px rgba(255,90,106,.55)}}
 .dbrisk{margin:6px 0 0;color:#ff8a95}
 @media(prefers-reduced-motion:reduce){.dbslot.risk{animation:none}}
+.dbtok.fic i{background:repeating-conic-gradient(#e8e4f6 0 15deg,#c8102e 15deg 45deg);box-shadow:0 0 0 1.5px #5a0a16 inset,0 0 0 3px rgba(0,0,0,.25);position:relative}
+.dbtok.fic i::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#c8102e;box-shadow:0 0 0 1px #f2d7dc}
+.dbtok.sm.fic i::after{inset:2.5px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 a.brand{color:inherit;text-decoration:none;border-radius:8px;outline-offset:4px;transition:opacity .15s}a.brand:hover{opacity:.85}a.brand:hover .mark{transform:rotate(-8deg) scale(1.06)}a.brand .mark{transition:transform .2s ease}a.brand:focus-visible{outline:2px solid #c8102e}
 </style></head><body>
@@ -1827,7 +1852,7 @@ a.brand{color:inherit;text-decoration:none;border-radius:8px;outline-offset:4px;
     <aside class="card nann"><h3>Annunci</h3><ol class="nanl" id="pk-log"></ol></aside>
   </div>
   <details class="help card"><summary>Regole di Poker Killer</summary><div class="helpgrid">
-    <div><p>Il mazzo ha 40 carte senza semi: quattro copie di ogni numero da 1 a 10. Ognuno parte con 60 fiche e a ogni mano punta 1 fiche. Poi riceve due carte private e si scoprono due carte comuni.</p></div>
+    <div><p>Il mazzo ha 40 carte senza semi: quattro copie di ogni numero da 1 a 10. Ognuno parte con 60 fiche e a ogni mano punta 1 fiche. Poi riceve due carte private e si scoprono due carte comuni.</p><p><b>Modalità classica</b> (da scegliere quando crei la stanza): niente quota di salvezza e niente regali. Chi finisce le fiche è eliminato, vince chi le prende tutte.</p></div>
     <div><p>Primo giro di puntate: check, punti, vedi, rilanci o fold. Si scoprono le ultime due carte comuni e c'è il secondo giro. Nessuno può puntare più delle fiche di chi ne ha meno. Se restano tutti in fold tranne uno, lui prende il piatto.</p></div>
     <div><p>Con le due carte private e le quattro comuni si forma la combinazione migliore: poker, full, scala, tris, doppia coppia, coppia, carta alta. Prima di scoprire le carte c'è lo sniping: a turno ognuno dichiara una combinazione, per esempio «scala al 9». Chi ha esattamente quella combinazione finisce all'ultimo posto.</p></div>
     <div><p>Vince la combinazione più alta non colpita; a parità conta il numero della combinazione, poi la carta privata più alta, poi la somma delle due private. Chi arriva a 75 fiche le restituisce, è salvo e regala le fiche in più a chi resta. Quando sono salvi tutti tranne uno, l'ultimo è eliminato.</p></div>
@@ -1845,7 +1870,7 @@ a.brand{color:inherit;text-decoration:none;border-radius:8px;outline-offset:4px;
     <aside class="card nann"><h3>Annunci</h3><ol class="nanl" id="db-log"></ol></aside>
   </div>
   <details class="help card"><summary>Regole di Dubbio e scommessa</summary><div class="helpgrid">
-    <div><p>Il mazzo ha 60 carte: dieci rosse, gialle, verdi, blu, viola e dieci arcobaleno, che contano per ogni colore. Ognuno riceve 5 carte coperte a round e vede solo le sue. Si gioca con monete (nella serata show sono gettoni) e si possono puntare anche le carte, tranne la prima, che resta sempre tua.</p></div>
+    <div><p>Il mazzo ha 60 carte: dieci rosse, gialle, verdi, blu, viola e dieci arcobaleno, che contano per ogni colore. Ognuno riceve 5 carte coperte a round e vede solo le sue. Si gioca con monete o fiche, a scelta di chi crea la stanza (nella serata show sono gettoni) e si possono puntare anche le carte, tranne la prima, che resta sempre tua.</p></div>
     <div><p>A turno si stima quante carte di un colore ci sono in tutto sul tavolo, per esempio «almeno 6 verdi», e si punta almeno una moneta o una carta. Il giocatore dopo accetta o dubita. Se accetta, la puntata torna a chi l'ha fatta e lui deve fare una stima più alta.</p></div>
     <div><p>Se dubita, punta almeno quanto l'altro: i due rilanciano, vedono o passano. Chi passa perde la sua puntata senza scoprire le carte. Se si vede, si contano le carte: se sono almeno quelle stimate vince chi ha stimato, altrimenti chi ha dubitato. Chi vince prende le monete; ogni carta persa diventa una moneta per chi vince, e il perdente dal round dopo riceve una carta in meno.</p></div>
     <div><p>Il round dopo comincia chi ha perso. Puoi ricomprare una carta persa con una moneta, fino a 5. Dopo il 15° round, ogni 5 round tutti cedono una moneta. Chi resta senza monete è eliminato; quando ne restano tre (con 5 giocatori) la partita finisce e ogni carta rimasta vale una moneta in più.</p></div>
@@ -3551,8 +3576,10 @@ const pigSVG=(lab,cls)=>'<svg class="pig '+(cls||'')+'" viewBox="0 0 72 54" role
   +'<ellipse cx="24" cy="22" rx="9" ry="4" fill="#fff" fill-opacity=".22"/>'
   +'<text x="31" y="37" text-anchor="middle" font-family="Grenze Gotisch,Cinzel,serif" font-weight="800" font-size="20" fill="#4a3208">'+lab+'</text></svg>';
 const coin=(c,n)=>'<span class="svcoin '+c+'" aria-hidden="true"></span>'+(n!=null?'<b>'+n+'</b>':'');
-function station(p){const hi=p.high&&G.pigs[p.high],lo=p.low&&G.pigs[p.low],active=(G.stage==='ins'&&G.act===p.pid),est=(['est','doubt'].includes(G.stage)&&G.cur&&G.cur.to===p.pid);
-  return'<div class="svst'+(active?' act':'')+(est?' est':'')+(isMe(p.pid)?' me':'')+'" data-pid="'+p.pid+'">'
+/* posto attorno al tavolo tondo: io in basso, gli altri in senso orario nell'ordine di gioco */
+function seatPos(i,n){const mi=G.players.findIndex(q=>q.pid===myPid),k=(i-(mi<0?0:mi)+n)%n,a=Math.PI/2+k*2*Math.PI/n;return'--x:'+(50+41*Math.cos(a)).toFixed(2)+'%;--y:'+(50+31*Math.sin(a)).toFixed(2)+'%'}
+function station(p,i){const hi=p.high&&G.pigs[p.high],lo=p.low&&G.pigs[p.low],active=(G.stage==='ins'&&G.act===p.pid),est=(['est','doubt'].includes(G.stage)&&G.cur&&G.cur.to===p.pid);
+  return'<div class="svst'+(active?' turn':'')+(est?' est':'')+(isMe(p.pid)?' me':'')+'" data-pid="'+p.pid+'" style="'+seatPos(i,G.players.length)+'">'
    +'<div class="svwho">'+av(p.pid,p.name)+'<b>'+esc(p.name)+'</b>'+(p.rq?'<span class="svrq" title="Ha chiesto il ripristino">R</span>':'')+'</div>'
    +'<div class="svsh top">'+(hi?'<div class="svpig" data-pig="'+hi.id+'">'+pigSVG(hi.lab)+'</div>':'')+'</div>'
    +'<div class="svsh bot">'+(lo?'<div class="svpig" data-pig="'+lo.id+'">'+pigSVG(lo.lab)+'</div>':'')+'</div>'
@@ -3563,7 +3590,7 @@ SVG.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){SVG.v
   $('sv-goal').textContent=over?'Fine':'Stima: monete '+(G.stage==='doubt'||G.stage==='rev'?CN[G.cur.col][1]:CN[G.col][1]);
   /* posizioni prima del render per animare il passaggio */
   const before={};document.querySelectorAll('#sv-table .svpig').forEach(e=>before[e.dataset.pig]=e.getBoundingClientRect());
-  $('sv-table').innerHTML=G.players.map(station).join('');
+  $('sv-table').innerHTML=G.players.map((p,i)=>station(p,i)).join('');
   if(V.seenSeq!==G.seq){const first=!V.seenSeq&&G.seq>0&&V.anim===null;V.seenSeq=G.seq;V.seenAt=Date.now();
     if(!first&&G.last){const el=document.querySelector('#sv-table .svpig[data-pig="'+G.last.id+'"]');if(el&&before[G.last.id]){flyFrom(el,before[G.last.id],750);sfx('swish')}}V.anim=1}
   /* annuncio dell'ultimo inserimento: visibile solo per pochi secondi */
@@ -4588,7 +4615,7 @@ const DECK=(()=>{const d=[];[[7,1],[6,2],[5,3],[4,4],[3,5],[2,6],[1,7],[-1,7]].f
 /* su schermi stretti i posti stanno su tre lati del tavolo invece che su un arco */
 const NARROW={2:[[18,46],[82,46]],3:[[18,58],[50,14],[82,58]],4:[[18,64],[24,22],[76,22],[82,64]],5:[[17,68],[20,38],[50,11],[80,38],[83,68]],6:[[17,72],[17,45],[30,15],[70,15],[83,45],[83,72]],7:[[17,74],[17,50],[22,24],[50,9],[78,24],[83,50],[83,74]]};
 const CT={title:'Carta Stop',maxP:7,defCfg:()=>({fill:5,chips:30,hands:0,tAct:25}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6'],[7,'7']]],['chips','Fiche iniziali',[[20,'20'],[30,'30 (show)'],[50,'50']]],['hands','Fine partita',[[0,'Quando resta un solo giocatore (show)'],[15,'Dopo 15 mani'],[30,'Dopo 30 mani']]],['tAct','Tempo per decidere',[[15,'15 secondi'],[25,'25 secondi'],[45,'45 secondi']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6'],[7,'7']]],['chips','Fiche a testa',[[10,'10'],[20,'20'],[30,'30 (show)'],[50,'50'],[75,'75'],[100,'100'],[200,'200']]],['hands','Fine partita',[[0,'Quando resta un solo giocatore (show)'],[15,'Dopo 15 mani'],[30,'Dopo 30 mani']]],['tAct','Tempo per decidere',[[15,'15 secondi'],[25,'25 secondi'],[45,'45 secondi']]]]),
   fillText:fillT};
 GAMES.ct=CT;
 const V={gid:null,raise:null,key:null,showK:null,die:null,hand:0,seen:new Set(),seenNext:new Set()};
@@ -6252,8 +6279,8 @@ if(!window.__clp){window.__clp=1;
 const DECK=(()=>{const d=[];for(let v=1;v<=10;v++)for(let k=0;k<4;k++)d.push(v);return d})();
 const TN=['','Carta alta','Coppia','Doppia coppia','Tris','Scala','Full','Poker'];
 const NARROW={2:[[22,40],[78,40]],3:[[20,52],[50,10],[80,52]],4:[[19,56],[26,18],[74,18],[81,56]],5:[[18,58],[22,30],[50,8],[78,30],[82,58]],6:[[18,60],[18,34],[36,9],[64,9],[82,34],[82,60]]};
-const PK={title:'Poker Killer',maxP:6,defCfg:()=>({fill:5,chips:60,tAct:30}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['chips','Fiche iniziali',[[40,'40'],[60,'60 (show)'],[80,'80']]],['tAct','Tempo per decidere',[[20,'20 secondi'],[30,'30 secondi'],[60,'1 minuto']]]]),
+const PK={title:'Poker Killer',maxP:6,defCfg:()=>({fill:5,mode:'show',chips:60,tAct:30}),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['mode','Modalità',[['show','Show: salvo a quota, l\'ultimo è eliminato'],['classic','Classica: vince chi prende tutte le fiche']]],['chips','Fiche a testa',[[20,'20'],[40,'40'],[60,'60 (show)'],[80,'80'],[100,'100'],[150,'150'],[200,'200']]],['tAct','Tempo per decidere',[[20,'20 secondi'],[30,'30 secondi'],[60,'1 minuto']]]]),
   fillText:fillT};
 GAMES.pk=PK;
 const V={gid:null,raise:null,key:null,sn:{t:null,k:null},gift:null,seen:new Set(),seenNext:new Set(),chH:undefined,fr:{},winA:null,safeA:new Set()};
@@ -6281,11 +6308,11 @@ function ord(){const out=[],n=G.players.length;for(let k=0;k<n;k++){const p=G.pl
 
 PK.start=function(){g();const ps=seat(6),n=ps.length;
   /* soglia di salvezza: con 5 giocatori e 60 fiche è 75, come nello show (le fiche bastano per salvare tutti tranne uno) */
-  const T=Math.floor(G.cfg.chips*n/Math.max(1,n-1));
-  S.G=G={id:gidN(),phase:'play',cfg:G.cfg,T,hand:0,stage:'deal',deck:[],comm:[],firstI:-1,turn:null,lvl:0,need:[],capV:0,pot:0,win:null,gifts:[],safeOrder:[],log:[],endsAt:0,botAt:{},result:null,seq:0,
+  const CLS=G.cfg.mode==='classic',T=CLS?G.cfg.chips*n+1:Math.floor(G.cfg.chips*n/Math.max(1,n-1));
+  S.G=G={id:gidN(),phase:'play',cfg:G.cfg,T,hand:0,stage:'deal',deck:[],comm:[],firstI:-1,turn:null,lvl:0,need:[],capV:0,pot:0,win:null,gifts:[],safeOrder:[],outOrder:[],log:[],endsAt:0,botAt:{},result:null,seq:0,
     players:ps.map(p=>({pid:p.pid,name:p.name,bot:p.bot,chips:G.cfg.chips,safe:false,out:false,hand:[],fold:false,cb:0,ch:0,snipe:null,sk:+rnd(.7,1.25).toFixed(2)}))};
   shuffle(G.players);PK.view();V.gid=G.id;
-  say('Poker Killer: '+G.players.map(p=>p.name).join(', ')+'. Ognuno parte con '+G.cfg.chips+' fiche: chi arriva a '+T+' si salva, l\'ultimo rimasto al tavolo è eliminato.');newHand()};
+  say('Poker Killer: '+G.players.map(p=>p.name).join(', ')+'. Ognuno parte con '+G.cfg.chips+' fiche: '+(CLS?'modalità classica, chi finisce le fiche è eliminato e vince chi le prende tutte.':'chi arriva a '+T+' si salva, l\'ultimo rimasto al tavolo è eliminato.'));newHand()};
 PK.remaining=remOf;PK.resume=function(){g();V.gid=null;plan()};
 
 function newHand(){const act=G.players.filter(p=>!p.safe&&!p.out&&p.chips>0);if(act.length<2){finish();return}
@@ -6339,7 +6366,11 @@ function showdown(){const live=inHand(),snipes=live.map(p=>p.snipe).filter(Boole
   say(reason==='allhit'?'Tutte le combinazioni sono state colpite: il piatto di '+pot+' fiche si divide.':reason==='tie'?'Pareggio: '+winners.map(p=>p.name).join(' e ')+' si dividono '+pot+' fiche.':winners[0].name+' vince '+pot+' fiche con '+winners[0].res.lab+'.');
   G.stage='end';setT(9);G.botAt={}}
 /* ---- dopo la mano: chi arriva alla soglia si salva e regala le fiche in più ---- */
-function afterHand(){const sv=G.players.filter(p=>!p.safe&&!p.out&&p.chips>=G.T).sort((a,b)=>b.chips-a.chips);
+const classic=()=>G.cfg.mode==='classic';
+function afterHand(){if(classic()){const bust=G.players.filter(p=>!p.out&&p.chips<=0);bust.forEach(p=>{p.out=true;G.outOrder.push(p.pid)});
+    if(bust.length)say(bust.map(p=>p.name).join(' e ')+(bust.length>1?' finiscono le fiche e sono eliminati.':' finisce le fiche ed è eliminato.'));
+    const left=G.players.filter(p=>!p.out);if(left.length<=1){finish();return}newHand();return}
+  const sv=G.players.filter(p=>!p.safe&&!p.out&&p.chips>=G.T).sort((a,b)=>b.chips-a.chips);
   sv.forEach(p=>{p.safe=true;G.safeOrder.push(p.pid);p.chips-=G.T;const extra=p.chips;p.chips=0;
     say(p.name+' arriva a '+(G.T+extra)+' fiche, ne restituisce '+G.T+' ed è salvo'+(extra?': ha '+extra+(extra===1?' fiche':' fiche')+' da regalare.':'.'));if(extra)G.gifts.push({pid:p.pid,n:extra})});
   nextGift()}
@@ -6354,7 +6385,10 @@ function giftAct(p,a){const gf=G.gifts[0];if(!gf||gf.pid!==p.pid)return;const re
   const parts=[];rec.forEach(q=>{const n=al[q.pid]|0;if(n){q.chips+=n;parts.push(q.name+' '+n)}});
   say(p.name+' regala le sue fiche: '+(parts.join(', ')||'a nessuno')+'.');G.gifts.shift();nextGift()}
 const evenGift=(n,rec)=>{const al={};const per=Math.floor(n/rec.length);rec.forEach(q=>al[q.pid]=per);let r=n-per*rec.length;rec.slice().sort((a,b)=>a.chips-b.chips).forEach(q=>{if(r>0){al[q.pid]++;r--}});return al};
-function finish(){const left=G.players.filter(p=>!p.safe).sort((a,b)=>b.chips-a.chips),mn=left.length?left[left.length-1].chips:0;
+function finish(){if(classic()){const left=G.players.filter(p=>!p.out).sort((a,b)=>b.chips-a.chips);left.slice(1).forEach(p=>{p.out=true;G.outOrder.push(p.pid)});
+    const w=left[0],rows=(w?[{pid:w.pid,name:w.name,chips:w.chips,safe:false,out:false,win:true}]:[]).concat(G.outOrder.slice().reverse().map(P).filter(p=>p&&(!w||p.pid!==w.pid)).map(p=>({pid:p.pid,name:p.name,chips:0,safe:false,out:true})));
+    G.result=rows;G.phase='over';G.stage='over';G.turn=null;G.botAt={};say(w?w.name+' prende tutte le fiche e vince.':'Partita finita.');return}
+  const left=G.players.filter(p=>!p.safe).sort((a,b)=>b.chips-a.chips),mn=left.length?left[left.length-1].chips:0;
   const rows=G.safeOrder.map(P).map(p=>({pid:p.pid,name:p.name,chips:G.T,safe:true,out:false})).concat(left.map(p=>({pid:p.pid,name:p.name,chips:p.chips,safe:false,out:p.chips===mn})));
   rows.filter(r=>r.out).forEach(r=>{P(r.pid).out=true});
   G.result=rows;G.phase='over';G.stage='over';G.turn=null;G.botAt={};
@@ -6408,7 +6442,7 @@ const SCOPE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12"
 PK.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){PK.view();V.gid=G.id}
   const over=G.phase==='over',me=P(myPid),stg=G.stage,show=stg==='end'&&G.win&&G.win.reason!=='fold';
   if(V.key!==G.hand+stg+G.turn){V.key=G.hand+stg+G.turn;V.raise=null;if(G.turn===myPid)sfx('turn');if(stg==='end')sfx(G.win&&G.win.pids.includes(myPid)?'coin':G.win&&G.win.sn.length?'bang':'bell');if(stg==='snipe'&&G.turn===myPid)V.sn={t:null,k:null};if(stg==='gift')V.gift=null}
-  const na=alive().length;$('pk-sub').textContent=(S.code?'Stanza '+S.code:'Contro i bot')+' · '+na+(na===1?' giocatore':' giocatori')+' al tavolo · salvo a '+G.T+' fiche';
+  const na=alive().length;$('pk-sub').textContent=(S.code?'Stanza '+S.code:'Contro i bot')+' · '+na+(na===1?' giocatore':' giocatori')+' al tavolo · '+(classic()?'vince chi prende tutte le fiche':'salvo a '+G.T+' fiche');
   $('pk-hand').textContent=over?'Fine':'Mano '+G.hand;
   /* tavolo */
   const n=G.players.length;V.seenNext=new Set();
@@ -6443,12 +6477,12 @@ PK.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){PK.vie
   /* colonna sinistra: fiche e strada verso la salvezza, poi le combinazioni */
   const rows=G.players.slice().sort((a,b)=>(b.safe-a.safe)||(a.out-b.out)||(b.chips-a.chips));
   morph($('pk-seats'),rows.map(p=>seatHTML(p,{cur:G.turn===p.pid,cls:p.out?'out':p.safe?'safe':'',right:'<span class="pen up">'+(p.safe?G.T:p.chips)+'</span>',
-    line:p.safe?st('salvo','ok'):p.out?st('eliminato','dim'):'<span class="pkbar" style="--v:'+Math.min(100,Math.round(p.chips/G.T*100))+'%"><i></i></span>'})).join('')
+    line:p.safe?st('salvo','ok'):p.out?st('eliminato','dim'):'<span class="pkbar" style="--v:'+Math.min(100,Math.round(p.chips/(classic()?G.T-1:G.T)*100))+'%"><i></i></span>'})).join('')
     +'<div class="pkranks"><h4>Combinazioni</h4>'+[[7,'8 8 8 8'],[6,'8 8 8 3 3'],[5,'4 5 6 7 8'],[4,'7 7 7'],[3,'9 9 4 4'],[2,'6 6'],[1,'9']].map(([t,e])=>'<div><b>'+TN[t]+'</b><span>'+e+'</span></div>').join('')+'<p class="mute small">Niente semi: quattro carte per ogni numero da 1 a 10.</p></div>');
   annRender('pk-log',t=>/^Mano/.test(t)?'sep':/vince|prende|dividono/.test(t)?'good':/Colpit|eliminat/.test(t)?'boom':/salvo/.test(t)?'good':/Tempo scaduto/.test(t)?'dim':'');
   /* pannello */
   let h='';const myH=me&&me.hand.length&&!me.safe?best(me.hand.concat(G.comm)):null;
-  if(over){h='<div class="phead"><h2>Classifica finale</h2></div>'+resHTML(G.result.map((r,i)=>({pid:r.pid,name:r.name,val:r.safe?'salvo':r.chips+' fiche',note:r.safe?(i===0?'Primo a salvarsi':'Salvo'):r.out?'Eliminato':'',cls:i===0?'first':r.out?'out':''})))+againHTML('pk-again')}
+  if(over){h='<div class="phead"><h2>Classifica finale</h2></div>'+resHTML(G.result.map((r,i)=>({pid:r.pid,name:r.name,val:r.safe?'salvo':r.chips+' fiche',note:r.win?'Ha preso tutte le fiche':r.safe?(i===0?'Primo a salvarsi':'Salvo'):r.out?'Eliminato':'',cls:i===0?'first':r.out?'out':''})))+againHTML('pk-again')}
   else if(stg==='gift'){const gf=G.gifts[0],gp=P(gf.pid),rec=G.players.filter(q=>!q.safe&&!q.out);
     if(G.turn===myPid){if(!V.gift)V.gift=Object.fromEntries(rec.map(q=>[q.pid,0]));const used=Object.values(V.gift).reduce((a,b)=>a+b,0),left=gf.n-used;
       h='<div class="phead"><h2>Sei salvo: regala '+gf.n+' fiche</h2>'+tmr('pk-tt')+'</div><p>Hai restituito '+G.T+' fiche. Le '+gf.n+' in più vanno a chi resta al tavolo: decidi tu come dividerle.</p><div class="pkgift">'
@@ -6585,8 +6619,8 @@ if(!window.__clp){window.__clp=1;
 const COL=['R','Y','G','B','P'],CN={R:'rosse',Y:'gialle',G:'verdi',B:'blu',P:'viola',W:'arcobaleno'},CN1={R:'rossa',Y:'gialla',G:'verde',B:'blu',P:'viola',W:'arcobaleno'};
 const DECK=(()=>{const d=[];COL.concat('W').forEach(c=>{for(let i=0;i<10;i++)d.push(c)});return d})();
 const NARROW={2:[[22,40],[78,40]],3:[[20,52],[50,10],[80,52]],4:[[19,56],[26,18],[74,18],[81,56]],5:[[18,58],[22,30],[50,8],[78,30],[82,58]],6:[[18,60],[18,34],[36,9],[64,9],[82,34],[82,60]]};
-const DB={title:'Dubbio e scommessa',maxP:6,defCfg:()=>({fill:5,tok:6,tAct:60}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['tok','Gettoni iniziali',[[4,'4'],[6,'6'],[10,'10']]],['tAct','Tempo per decidere',[[30,'30 secondi'],[60,'1 minuto'],[180,'3 minuti (show)']]]]),
+const DB={title:'Dubbio e scommessa',maxP:6,defCfg:()=>({fill:5,cur:'mon',tok:6,tAct:60}),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['cur','Si gioca con',[['mon','Monete'],['fic','Fiche da poker']]],['tok','Monete o fiche a testa',[[4,'4'],[6,'6 (come nello show)'],[10,'10'],[15,'15'],[20,'20'],[30,'30'],[50,'50']]],['tAct','Tempo per decidere',[[30,'30 secondi'],[60,'1 minuto'],[180,'3 minuti (show)']]]]),
   fillText:fillT};
 GAMES.db=DB;
 const V={gid:null,key:null,c:null,n:null,g:1,f:0,seen:new Set(),seenNext:new Set(),revA:null};
@@ -6595,7 +6629,7 @@ const alive=()=>G.players.filter(p=>!p.out);
 const totCards=()=>alive().reduce((a,p)=>a+p.cards.length,0);
 const fiche=p=>Math.max(0,p.slots-1);
 const stv=s=>s?(s.g|0)+(s.f|0):0;
-const GW=n=>inShow()?(n===1?'gettone':'gettoni'):(n===1?'moneta':'monete'),UN1=()=>inShow()?'un gettone':'una moneta',CW=n=>n===1?'carta':'carte';
+const FIC=()=>!inShow()&&S.G&&S.G.cfg&&S.G.cfg.cur==='fic',GW=n=>inShow()?(n===1?'gettone':'gettoni'):FIC()?'fiche':(n===1?'moneta':'monete'),UN1=()=>inShow()?'un gettone':FIC()?'una fiche':'una moneta',CW=n=>n===1?'carta':'carte';
 const stTxt=s=>{const a=[];if(s.g)a.push(s.g+' '+GW(s.g));if(s.f)a.push(s.f+' '+CW(s.f));return a.join(' e ')||'niente'};
 const claim=c=>'almeno '+c.n+' '+(c.n===1?CN1[c.c]:CN[c.c]);
 const nextAlive=i=>{const n=G.players.length;for(let k=1;k<=n;k++){const j=(i+k)%n;if(!G.players[j].out)return j}return i};
@@ -6699,7 +6733,7 @@ function clk(){clkEl('db-tt',10)}
 /* ---------- grafica ---------- */
 const cardH=(c,cls,nw)=>'<span class="dbc'+(c?' c'+c:' back')+(nw?' nw':'')+(cls?' '+cls:'')+'"'+(c?' title="'+CN1[c]+'"':'')+'></span>';
 const sw=c=>'<span class="dbsw c'+c+'"></span>';
-const tokH=(n,sz)=>'<span class="dbtok'+(sz?' '+sz:'')+'" title="'+n+' '+GW(n)+'"><i></i><b>'+n+'</b></span>';
+const tokH=(n,sz)=>'<span class="dbtok'+(sz?' '+sz:'')+(FIC()?' fic':'')+'" title="'+n+' '+GW(n)+'"><i></i><b>'+n+'</b></span>';
 const ficheH=n=>'<span class="dbfi" title="'+n+' '+CW(n)+'">'+'<i></i>'.repeat(Math.min(4,n))+'<b>'+n+'</b></span>';
 const stH=s=>s?(s.g?tokH(s.g,'sm'):'')+(s.f?ficheH(s.f):''):'';
 DB.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){DB.view();V.gid=G.id}
