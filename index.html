@@ -905,6 +905,15 @@ a.brand{white-space:nowrap;flex-shrink:0}
 .teflip.on{background:#ffcf5c;border-color:#ffcf5c;color:#2a2210}
 .teeq{font:800 30px/1.2 Grenze Gotisch,Cinzel,serif;color:#ffe9a8;margin:0;text-align:center}
 @media(max-width:520px){.tetowers{grid-template-columns:repeat(3,minmax(0,1fr));min-height:0}.teb{height:28px;font-size:14px}.teplq{min-width:90px}.teplq b{font-size:34px}}
+
+/* colonne compatte e numeri più leggibili */
+.tetowers{grid-template-columns:repeat(6,minmax(0,132px));justify-content:center;gap:10px 22px;min-height:260px}
+.tetw{padding:6px 2px 0}
+.testack{gap:4px}
+.teb{height:42px;border-radius:7px;font:800 23px/1 'IBM Plex Sans',sans-serif;letter-spacing:.01em;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.teb[data-op="x"],.teb[data-op="*"]{color:#2a1f00;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.tebase{height:30px;font-size:20px}
+@media(max-width:520px){.tetowers{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.teb{height:36px;font-size:19px}}
 /* ---- Gradazione ---- */
 .gdstage{display:grid;gap:12px;justify-items:center;border-radius:16px;border:1px solid var(--line);padding:16px;background:radial-gradient(ellipse at 50% 50%,#2a3a40,#131518 75%)}
 .gdside{display:flex;align-items:center;gap:8px;font:600 14px/1 IBM Plex Sans,sans-serif}.gdside .av{width:26px;height:26px;font-size:12px}.gdside small{color:var(--mute);font-weight:400}
@@ -1003,6 +1012,12 @@ a.brand{white-space:nowrap;flex-shrink:0}
 .ctc.pub::after{content:"";position:absolute;right:-5px;top:-5px;width:14px;height:14px;border-radius:50%;background:#3fd6c0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z' fill='none' stroke='%23102a26' stroke-width='2.6'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='%23102a26'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:0 1px 2px rgba(0,0,0,.5)}
 .ctmine .ctc.pub::after{width:20px;height:20px;right:-7px;top:-7px;background-size:14px}
 .ctcards.tight .ctc.pub::after{display:none}
+.ctquick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px}
+.ctquick>span{margin-right:2px}
+.ctquick button{min-height:34px;padding:6px 11px;font-weight:700}
+.ctquick button small{opacity:.65;font-weight:600}
+.ctquick button.allin{background:linear-gradient(#e3293f,#b0182b);border-color:#ff6b7a;color:#fff;box-shadow:0 0 0 2px rgba(227,41,63,.25)}
+.ctquick button.allin:hover{filter:brightness(1.1)}
 /* ---- Forza 5 all'asta ---- */
 .fastage{border-radius:16px;border:1px solid var(--line);padding:16px;background:radial-gradient(ellipse at 50% 0,#2e2a23,#141316 75%);display:grid;place-items:center}
 .faboard{width:min(100%,560px)}
@@ -1210,6 +1225,51 @@ a.brand{white-space:nowrap;flex-shrink:0}
 .dbtok.fic i{background:repeating-conic-gradient(#e8e4f6 0 15deg,#c8102e 15deg 45deg);box-shadow:0 0 0 1.5px #5a0a16 inset,0 0 0 3px rgba(0,0,0,.25);position:relative}
 .dbtok.fic i::after{content:'';position:absolute;inset:3px;border-radius:50%;background:#c8102e;box-shadow:0 0 0 1px #f2d7dc}
 .dbtok.sm.fic i::after{inset:2.5px}
+
+/* rivelazione: ogni giocatore gira le carte una dopo l'altra */
+.dbslots{perspective:400px}
+.dbc.flp{animation:dbflip .5s cubic-bezier(.3,1.25,.5,1) both;backface-visibility:hidden}
+.dbslot:nth-child(2) .dbc.flp{animation-delay:.07s}.dbslot:nth-child(3) .dbc.flp{animation-delay:.14s}.dbslot:nth-child(4) .dbc.flp{animation-delay:.21s}.dbslot:nth-child(5) .dbc.flp{animation-delay:.28s}
+@keyframes dbflip{0%{transform:rotateY(90deg) scale(.9);filter:brightness(1.6)}60%{transform:rotateY(-12deg) scale(1.05)}100%{transform:none;filter:none}}
+.dbc.flp.hit{animation:dbflip .5s cubic-bezier(.3,1.25,.5,1) both,dbhit .6s .5s cubic-bezier(.3,1.5,.5,1) both}
+.dbcount{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-style:normal}
+.dbcn{display:inline-block;font:800 18px/1 "IBM Plex Sans",sans-serif;color:inherit;min-width:1.2em;animation:dbcnt .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes dbcnt{0%{transform:scale(1.9);color:#c8102e}100%{transform:none}}
+.dbcount.fin .dbcn{color:inherit}
+@media(prefers-reduced-motion:reduce){.dbc.flp,.dbcn{animation:none}}
+
+/* puntate davanti ai giocatori */
+.dbspot{position:absolute;transform:translate(-50%,-50%);z-index:3;pointer-events:none;transition:opacity .4s}
+.dbspot.nw{animation:dbspotIn .45s cubic-bezier(.3,1.4,.5,1) both}
+.dbspot.paid{opacity:0;transition:opacity .35s .15s}
+@keyframes dbspotIn{from{transform:translate(-50%,-30%) scale(.6);opacity:0}}
+.dbbet{display:inline-flex;align-items:flex-end;gap:5px;padding:6px 9px 5px;border-radius:12px;background:rgba(12,8,34,.55);box-shadow:inset 0 0 0 1px rgba(255,214,120,.35)}
+.dbbet b{font:800 13px/1 'IBM Plex Sans',sans-serif;color:#fff;margin-right:3px}
+.dbpile{display:flex;flex-direction:column-reverse;align-items:center}
+.dbpile i{display:block;width:26px;height:8px;margin-top:-3px;border-radius:50%;background:linear-gradient(#ffe39a,#e0a72a);box-shadow:0 1.5px 0 #8a5c0c,inset 0 0 0 1px #b07a12}
+.dbpile.fic i{background:repeating-linear-gradient(90deg,#c8102e 0 4px,#f1e9ee 4px 6px);box-shadow:0 1.5px 0 #5a0a16,inset 0 0 0 1px #7a0a1c}
+.dbcbk{display:flex;align-items:flex-end}
+.dbcbk i{display:block;width:15px;height:21px;border-radius:2px;background:repeating-linear-gradient(45deg,#4b4659 0 2px,#3a3647 2px 4px);box-shadow:inset 0 0 0 1px #c4bdd8,0 1px 0 rgba(0,0,0,.4)}
+.dbcbk i+i{margin-left:-8px}
+.dbpot{display:grid;justify-items:center;gap:3px;margin-top:6px}
+.dbpot small{font:600 11px/1 'IBM Plex Sans',sans-serif;color:#e9e3ff;opacity:.85}
+.dbbet.pot{background:rgba(12,8,34,.7)}
+/* esito della sfida */
+.dbwin{display:grid;justify-items:center;gap:4px;padding:12px 20px 14px;border-radius:16px;background:linear-gradient(#2b1f06,#1c1405);box-shadow:0 0 0 2px #ffcf5c,0 0 34px rgba(255,207,92,.45);color:#fff;text-align:center;animation:dbwinIn .55s cubic-bezier(.3,1.5,.5,1) both;max-width:300px}
+.dbwin small{font:600 12px/1.2 'IBM Plex Sans',sans-serif;color:#ffe7a6}
+.dbwin b{font:800 22px/1.1 'IBM Plex Sans',sans-serif;color:#ffcf5c}
+.dbwin span{font:500 13px/1.3 'IBM Plex Sans',sans-serif;color:#f3eee2}
+.dbwin.lost{background:linear-gradient(#2c0a10,#1d0609);box-shadow:0 0 0 2px #e3293f,0 0 34px rgba(227,41,63,.45)}
+.dbwin.lost b{color:#ff8a95}
+@keyframes dbwinIn{from{transform:scale(.6);opacity:0}}
+.dbseat.dbwon{border-color:#ffcf5c;box-shadow:0 0 0 3px rgba(255,207,92,.45),0 0 26px rgba(255,207,92,.45);animation:dbwon .7s cubic-bezier(.3,1.5,.5,1) both}
+.dbseat.dblost{border-color:#e3293f;box-shadow:0 0 0 3px rgba(227,41,63,.4);animation:dblost .5s ease both;filter:saturate(.75)}
+@keyframes dbwon{40%{scale:1.08}}
+@keyframes dblost{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
+.dbdelta{position:absolute;top:-14px;right:-8px;padding:4px 9px;border-radius:999px;font:800 14px/1 'IBM Plex Sans',sans-serif;animation:dbdelta .7s cubic-bezier(.3,1.5,.5,1) both;z-index:4}
+.dbdelta.up{background:#ffcf5c;color:#2a1c00}.dbdelta.dn{background:#e3293f;color:#fff}
+@keyframes dbdelta{from{transform:translateY(10px) scale(.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dbwin,.dbseat.dbwon,.dbseat.dblost,.dbdelta,.dbspot.nw{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 a.brand{color:inherit;text-decoration:none;border-radius:8px;outline-offset:4px;transition:opacity .15s}a.brand:hover{opacity:.85}a.brand:hover .mark{transform:rotate(-8deg) scale(1.06)}a.brand .mark{transition:transform .2s ease}a.brand:focus-visible{outline:2px solid #c8102e}
 </style></head><body>
@@ -1963,7 +2023,7 @@ function renderLobby(){const g=GAMES[S.game],G=S.G;
   $('lb-pl').innerHTML=G.players.length?G.players.map(p=>'<li>'+av(p.pid,p.name)+'<span>'+esc(p.name)+(p.pid===myPid?' <span class="mute">(tu)</span>':'')+'</span></li>').join(''):'<li class="mute">Nessuno ancora seduto.</li>';
   $('lb-fill').textContent=g.fillText(G);
   $('lb-set').innerHTML=g.settings(G.cfg,S.isHost);
-  $('lb-set').querySelectorAll('select').forEach(s=>s.onchange=()=>{G.cfg[s.dataset.k]=+s.value;sync()});if(g.bindSettings)g.bindSettings(G.cfg,S.isHost,G);
+  $('lb-set').querySelectorAll('select').forEach(s=>s.onchange=()=>{G.cfg[s.dataset.k]=isNaN(+s.value)?s.value:+s.value;sync()});if(g.bindSettings)g.bindSettings(G.cfg,S.isHost,G);
   $('lb-act').innerHTML=S.isHost?'<button class="pri" id="lb-go">'+(S.game==='show'?'Inizia lo show':'Inizia la partita')+'</button><button id="lb-me" aria-pressed="'+inG+'">'+(inG?'Gioco anch\'io':'Non gioco: solo regia')+'</button>':'<span class="mute">'+(inG?'In attesa dell\'host…':'La partita apparirà quando inizia.')+'</span>';
   const go=$('lb-go');if(go)go.onclick=()=>{sfx('bell');g.start();sync()};
   const lm=$('lb-me');if(lm)lm.onclick=()=>{if(inG)G.players=G.players.filter(p=>p.pid!==myPid);else G.players.unshift({pid:myPid,name:nick(),bot:false});sfx('tick');sync()};
@@ -2360,15 +2420,15 @@ $('mmart').innerHTML='<g transform="translate(160 120)"><path d="M0-92 80-46v92L
 
 function inShow(){return!!(S.G&&S.G.cfg&&S.G.cfg.show)}
 /* tra soli bot (partita da guardare) il round dura 20 secondi, non minuti */
-const mmDur=()=>G.players.every(p=>p.bot)?20000*(/fast/.test(location.hash)?0.06:1):G.cfg.dur*1000;
+const mmDur=()=>G.players.every(p=>p.bot)?20000*(/fast/.test(location.hash)?0.06:1):G.cfg.dur>0?G.cfg.dur*1000:NOLIM;
 const M={title:'Mercato Misterioso',maxP:12,defCfg:()=>({dur:300,tok:2,fill:8,rules:1}),
-  settings:(c,host)=>[['rules','Regole',[[1,'Casuali (nuove ogni partita)'],[0,'Originali dello show']]],['dur','Durata round',[[180,'3 minuti'],[300,'5 minuti (show)'],[600,'10 minuti'],[1200,'20 minuti']]],['tok','Sbirciate a testa',[[0,'Nessuna'],[1,'1'],[2,'2'],[3,'3'],[5,'5']]],['fill','Giocatori con bot',[[4,'4'],[6,'6'],[8,'8'],[10,'10'],[12,'12']]]]
+  settings:(c,host)=>[['rules','Regole',[[1,'Casuali (nuove ogni partita)'],[0,'Originali dello show']]],['dur','Durata round',tOpts([180,300,600,900,1200,1800],300).map(o=>o[0]===0?[0,'Senza limite (l\'host chiude il round)']:o)],['tok','Sbirciate a testa',[[0,'Nessuna'],[1,'1'],[2,'2'],[3,'3'],[5,'5']]],['fill','Giocatori con bot',[[4,'4'],[6,'6'],[8,'8'],[10,'10'],[12,'12']]]]
     .map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join(''),
   fillText:G=>G.players.length+' giocatori'+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':''),
   view(){Object.assign(MV,{shown:[],lastKey:0,open:null,cash:null,worth:null,beep:-1,logN:0,hov:null});$('ovl').innerHTML=''},reset(){M.view();botT.forEach(clearTimeout);botT=[]}};
 GAMES.mm=M;
 let G;const g=()=>G=S.G;
-M.start=function(){g();if(![180,300,600,1200].includes(G.cfg.dur))G.cfg.dur=300;const ps=G.players.slice(0,12);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length)ps.push({pid:'bot'+b,name:BOTN[b++],bot:true});
+M.start=function(){g();if(![0,180,300,600,900,1200,1800].includes(G.cfg.dur))G.cfg.dur=300;const ps=G.players.slice(0,12);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length)ps.push({pid:'bot'+b,name:BOTN[b++],bot:true});
   const rules=G.cfg.rules===0?SHOW.map((x,s)=>({k:x.k,s,p:JSON.parse(JSON.stringify(x.p)),rv:x.rv})):genRules();
   S.G=G={id:Math.random().toString(36).slice(2),phase:'play',cfg:G.cfg,round:1,rules,rs:z7(),prices:Array(N).fill(START),hist:[Array(N).fill(START)],vh:[{buy:z7(),sell:z7(),hold:z7()}],stats:{buy:z7(),sell:z7(),hold:z7()},cur:{buy:z7(),sell:z7()},hold:z7(),
      cover:Array(N).fill(null),act:z7(),log:[],endsAt:0,result:null,
@@ -2425,7 +2485,7 @@ function finish(){G.phase='over';const ord=G.players.map(p=>({p,w:worth(p)})).so
   G.result=ord.map((o,i)=>{const w=o.w;return{pid:o.p.pid,name:o.p.name,w,tok:!inShow()?0:w>6e6?3:w>3e6?2:w>1.5e6?1:0,prize:inShow()&&w>1e7,fate:i===0?(inShow()?'Gettone dell\'alleanza · area residenziale':'Area residenziale'):i<4?'Area residenziale':i===ord.length-1?'Eliminato':'Prigione'}});
   say('Il Mercato Misterioso è terminato. Eliminato: '+G.result[G.result.length-1].name+'.')}
 function schedBots(){botT.forEach(clearTimeout);botT=[];if(!S.isHost)return;
-  G.players.filter(p=>p.bot).forEach(p=>{const k=1+(Math.random()*2|0);for(let i=0;i<k;i++)botT.push(setTimeout(()=>{botMove(p);sync()},(.15+Math.random()*.7)*G.cfg.dur*1000))})}
+  G.players.filter(p=>p.bot).forEach(p=>{const k=1+(Math.random()*2|0);for(let i=0;i<k;i++)botT.push(setTimeout(()=>{botMove(p);sync()},(.15+Math.random()*.7)*(G.cfg.dur||300)*1000))})}
 function botMove(p){g();if(!G||G.phase!=='play')return;p=P(p.pid);
   for(let s=0;s<N;s++)if(p.own[s]&&Math.random()<.3)M.apply(p.pid,{t:'sell',s,n:Math.ceil(p.own[s]*Math.random())});
   if(Math.random()<.2){const s=R(N),n=1+R(6);M.apply(p.pid,{t:'buy',s,n});M.apply(p.pid,{t:'sell',s,n})}
@@ -2565,8 +2625,8 @@ function results(){$('ovl').innerHTML='<div class="overlay" id="ov"><div class="
   +'<div class="row" style="margin-top:14px;justify-content:flex-end">'+(S.isHost?'<button class="pri" id="again">Nuova partita</button>':'')+'<button id="ovx">Chiudi</button></div></div></div>';
   $('ovx').onclick=()=>$('ovl').innerHTML='';const ag=$('again');if(ag)ag.onclick=()=>{$('ovl').innerHTML='';S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};M.reset();if(!S.code)M.start();sync()}}
 function clock(){if(!G||G.phase!=='play'){$('mm-rnd').textContent=G&&G.phase==='over'?'Fine':'';$('mm-tt').textContent='';$('mm-ring').setAttribute('stroke-dashoffset',106.8);return}
-  const ms=Math.max(0,M.remaining()),sec=Math.ceil(ms/1000),frac=Math.min(1,ms/(G.cfg.dur*1000));
-  $('mm-rnd').textContent='Round '+G.round+'/'+LAST;$('mm-tt').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+  const ms=Math.max(0,M.remaining()),sec=Math.ceil(ms/1000),frac=Math.min(1,ms/((G.cfg.dur||1e9)*1000));
+  $('mm-rnd').textContent='Round '+G.round+'/'+LAST;$('mm-tt').textContent=tfmt(sec);
   $('mm-ring').setAttribute('stroke-dashoffset',(106.8*(1-frac)).toFixed(1));$('mm-ring').setAttribute('stroke',sec<=10?'#e3293f':'#7457f0');
   $('mm-timer').classList.toggle('warn',sec<=10);if(sec<=5&&sec>0&&MV.beep!==sec){MV.beep=sec;sfx('tick')}}
 }
@@ -2586,8 +2646,8 @@ const CH={c6:{n:'Attacco o difesa',a:['Attacco','Se posi il blocco ottieni il do
  c8:{n:'Albero o tombino',a:['Albero','Pianti 1 albero: sopra ci possono andare solo caselle forate.'],b:['Tombino','Posi 1 tombino +1 o −1: chi ci mette sopra un blocco guadagna o perde 1 punto.']}};
 const STEPS=['pick','c6','c7','c8','man','tree','place','rend'];
 const SN={pick:'Scelta blocchi',c6:'Attacco/difesa',c7:'Cooperazione/contenimento',c8:'Albero/tombino',man:'Tombini',tree:'Alberi',place:'Posa',rend:'Risultati'};
-const GR={title:'Posa l\'erba',maxP:16,defCfg:()=>({fill:8,rounds:2}),
-  settings:(c,host)=>[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[6,'6'],[8,'8'],[12,'12'],[16,'16 (show)']]],['rounds','Round',[[1,'1 (show)'],[2,'2'],[3,'3']]]].map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('')+'<p class="mute" style="margin:0;grid-column:1/-1">Il tabellone e le soglie si adattano al numero di giocatori (nello show: 16 giocatori, 114 caselle, soglia 9).</p>',
+const GR={title:'Posa l\'erba',maxP:16,defCfg:()=>({fill:8,rounds:2,tPick:25,tPlace:60,tSp:45}),
+  settings:(c,host)=>[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[6,'6'],[8,'8'],[12,'12'],[16,'16 (show)']]],['rounds','Round',[[1,'1 (show)'],[2,'2'],[3,'3']]],['tPick','Tempo per scegliere il blocco',tOpts([10,15,20,25,30,45,60,90,120],25)],['tPlace','Tempo per posare il blocco',tOpts(TM,60)],['tSp','Tempo per voti e scelte speciali',tOpts(TQ,45)]].map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('')+'<p class="mute" style="margin:0;grid-column:1/-1">Il tabellone e le soglie si adattano al numero di giocatori (nello show: 16 giocatori, 114 caselle, soglia 9).</p>',
   fillText:G=>G.players.length+' giocatori'+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'')};
 GAMES.gr=GR;
 GR.needsMe=()=>{const G=S.G,k=STEPS[G.si],s=G.sub||{};return CH[k]?!s.reveal&&!s.votes[myPid]:!!s.order&&s.order[s.i]===myPid};
@@ -2607,7 +2667,7 @@ const th=n16=>Math.max(1,Math.round(n16*NP()/16));
 const say=t=>G.log.push(t);
 const step=()=>STEPS[G.si];
 const rankList=()=>G.players.slice().sort((a,b)=>b.score-a.score||G.prio.indexOf(a.pid)-G.prio.indexOf(b.pid));
-function setT(s){G.endsAt=Date.now()+s*1000*SP}
+function setT(s){G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)}
 GR.start=function(){g();const ps=G.players.slice(0,16);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length)ps.push({pid:'bot'+b,name:BOTN[b++],bot:true});
   S.G=G={id:Math.random().toString(36).slice(2),phase:'play',cfg:G.cfg,round:1,si:0,sub:{},log:[],endsAt:0,board:null,result:null,
     players:ps.map(p=>({pid:p.pid,name:p.name,bot:p.bot,score:0,ch:{},tile:null,coop:null,last:0})),prio:[]};
@@ -2616,10 +2676,10 @@ function newRound(){G.board=genBoard();G.players.forEach(p=>{p.ch={};p.tile=null
 function next(){G.si++;enter()}
 function enter(){const k=step();G.sub={};botT.forEach(clearTimeout);botT=[];
   if(k==='pick'){G.sub={order:G.players.slice().sort((a,b)=>a.score-b.score||G.prio.indexOf(a.pid)-G.prio.indexOf(b.pid)).map(p=>p.pid),i:0};
-    say('Round '+G.round+': si scelgono i blocchi, a partire da chi ha meno punti.');setT(25);turnBot();return}
-  if(CH[k]){G.sub={votes:{},reveal:false};setT(45);if(S.isHost)G.players.filter(p=>p.bot).forEach(p=>later(()=>{g();if(step()!==k||G.sub.reveal)return;GR.apply(p.pid,{t:'vote',v:Math.random()<.5?'a':'b'});sync()},1500+Math.random()*6000));return}
-  if(k==='man'||k==='tree'){const want=k==='man'?'b':'a';G.sub={order:rankList().reverse().map(p=>p.pid).filter(pid=>P(pid).ch.c8===want),i:0};if(!G.sub.order.length)return next();setT(30);turnBot();return}
-  if(k==='place'){G.sub={order:G.players.slice().sort((a,b)=>a.tile-b.tile||G.prio.indexOf(a.pid)-G.prio.indexOf(b.pid)).map(p=>p.pid),i:0,ok:{}};setT(60);turnBot();return}
+    say('Round '+G.round+': si scelgono i blocchi, a partire da chi ha meno punti.');setT(G.cfg.tPick??25);turnBot();return}
+  if(CH[k]){G.sub={votes:{},reveal:false};setT(G.cfg.tSp??45);if(S.isHost)G.players.filter(p=>p.bot).forEach(p=>later(()=>{g();if(step()!==k||G.sub.reveal)return;GR.apply(p.pid,{t:'vote',v:Math.random()<.5?'a':'b'});sync()},1500+Math.random()*6000));return}
+  if(k==='man'||k==='tree'){const want=k==='man'?'b':'a';G.sub={order:rankList().reverse().map(p=>p.pid).filter(pid=>P(pid).ch.c8===want),i:0};if(!G.sub.order.length)return next();setT(G.cfg.tSp??30);turnBot();return}
+  if(k==='place'){G.sub={order:G.players.slice().sort((a,b)=>a.tile-b.tile||G.prio.indexOf(a.pid)-G.prio.indexOf(b.pid)).map(p=>p.pid),i:0,ok:{}};setT(G.cfg.tPlace??60);turnBot();return}
   if(k==='rend'){G.sub={};setT(10);return}}
 function resolveChoice(){const k=step(),v=G.sub.votes;G.players.forEach(p=>{if(v[p.pid]===undefined)v[p.pid]='b';p.ch[k]=v[p.pid]});
   const cnt=x=>G.players.filter(p=>v[p.pid]===x).length;let msg=cnt('a')+' hanno scelto «'+CH[k].a[0]+'», '+cnt('b')+' «'+CH[k].b[0]+'».';
@@ -2665,16 +2725,16 @@ GR.apply=function(pid,a){g();if(!G||G.phase!=='play')return;const k=step(),p=P(p
     else if(k==='place'&&a.t==='place'){const cut=(a.cut||[]).map(Number);if(cut.length&&(p.ch.c6!=='b'||!validCut(p.tile,cut)))return'Taglio non valido.';const cells=fits(p.tile,a.rot&3,cut,a.x|0,a.y|0);if(!cells)return'Il blocco non entra lì.';const ks=shape(p.tile,a.rot&3,cut);G.board.kind=G.board.kind||{};cells.forEach((id,i)=>G.board.kind[id]=ks[i].k);placeTile(pid,cells)}
     else if(k==='place'&&a.t==='pass')failTile(pid);
     else return;
-    s.i++;if(s.i>=s.order.length){if(k==='place')return endPlace();return next()}setT(k==='place'?60:k==='pick'?25:30);turnBot()}};
+    s.i++;if(s.i>=s.order.length){if(k==='place')return endPlace();return next()}setT(k==='place'?(G.cfg.tPlace??60):k==='pick'?(G.cfg.tPick??25):(G.cfg.tSp??30));turnBot()}};
 GR.remaining=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
 GR.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost||Date.now()<G.endsAt)return;const k=step(),s=G.sub;
   if(CH[k]){if(!s.reveal)resolveChoice();else next()}
   else if(k==='rend'){if(G.round>=G.cfg.rounds)finish();else{G.round++;newRound()}}
-  else{const pid=s.order[s.i];if(k==='pick')GR.apply(pid,{t:'tile',n:9});else if(k==='place')GR.apply(pid,{t:'pass'});else{s.i++;if(s.i>=s.order.length)next();else{setT(30);turnBot()}}}
+  else{const pid=s.order[s.i];if(k==='pick')GR.apply(pid,{t:'tile',n:9});else if(k==='place')GR.apply(pid,{t:'pass'});else{s.i++;if(s.i>=s.order.length)next();else{setT(G.cfg.tSp??30);turnBot()}}}
   sync()};
 /* ---------- view ---------- */
 const isMe=pid=>pid===myPid;
-function clk(){const el=$('gr-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,GR.remaining())/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('gr-hud').classList.toggle('warn',s<=10)}
+function clk(){const el=$('gr-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,GR.remaining())/1000);el.textContent=tfmt(s);$('gr-hud').classList.toggle('warn',s<=10)}
 const head=t=>'<h2 style="margin-bottom:6px">'+t+'</h2>';
 GR.render=function(){g();if(!G||G.phase==='lobby')return;if(UV.gid!==G.id){GR.view();UV.gid=G.id}
   const k=G.phase==='over'?'over':step(),key=k+G.round;if(UV.key!==key){UV.key=key;UV.rot=0;UV.cut=[];UV.phover=null;UV.ptap=null;UV.hover=null}
@@ -2848,8 +2908,8 @@ function bind(k){const m=$('gr-main');
 /* ================= POKER MNEMONICO ================= */
 {
 const BOTN=['Bot Gege','Bot Naxal','Bot Ido','Bot Seok','Bot Hyun','Bot Park','Bot Yuri'];
-const MP={title:'Poker mnemonico',maxP:8,defCfg:()=>({fill:2,rounds:5,mem:20}),
-  settings:(c,host)=>[['fill','Giocatori con bot',[[2,'2 (duello, come nello show)'],[3,'3'],[4,'4'],[6,'6'],[8,'8']]],['rounds','Mani',[[3,'3'],[5,'5'],[7,'7']]],['mem','Tempo per memorizzare',[[10,'10 secondi'],[20,'20 secondi (show)'],[30,'30 secondi']]]]
+const MP={title:'Poker mnemonico',maxP:8,defCfg:()=>({fill:2,rounds:5,mem:20,tPick:30}),
+  settings:(c,host)=>[['fill','Giocatori con bot',[[2,'2 (duello, come nello show)'],[3,'3'],[4,'4'],[6,'6'],[8,'8']]],['rounds','Mani',[[3,'3'],[5,'5'],[7,'7']]],['mem','Tempo per memorizzare',tOpts([10,15,20,30,45,60],20,false)],['tPick','Tempo per scegliere la carta',tOpts(TQ,30)]]
     .map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join(''),
   fillText:G=>G.players.length+' giocatori'+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'')};
 GAMES.mp=MP;
@@ -2866,7 +2926,7 @@ MP.reset=function(){botT.forEach(clearTimeout);botT=[];MP.view()};
 MP.view=function(){Object.assign(V,{sel:[],key:null,logN:0})};
 const P=pid=>G.players.find(p=>p.pid===pid);
 const say=t=>G.log.push(t);
-function setT(s){G.endsAt=Date.now()+s*1000*SP}
+function setT(s){G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)}
 function deal(){const d=[];for(let s=0;s<4;s++)for(let r=0;r<13;r++)d.push({r:r+2,s});shuffle(d);return{cards:d.slice(0,16),comm:d.slice(16,19)}}
 function evalHand(cs){const r=cs.map(c=>c.r).sort((a,b)=>b-a),cnt={};r.forEach(x=>cnt[x]=(cnt[x]||0)+1);const gr=Object.entries(cnt).map(([k,v])=>[v,+k]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);
   const fl=cs.every(c=>c.s===cs[0].s),u=[...new Set(r)];let st=0;if(u.length===5){if(u[0]-u[4]===4)st=u[0];if(u[0]===14&&u[1]===5)st=5}
@@ -2892,9 +2952,9 @@ MP.apply=function(pid,a){g();if(!G||G.phase!=='play')return;if(a.t==='pk'&&G.sta
   if(G.players.every(p=>G.pick[p.pid]))resolve()}};
 MP.remaining=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
 MP.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost||Date.now()<G.endsAt)return;
-  if(G.stage==='mem'){G.stage='pick';setT(30);say('Ecco le 3 carte comuni: scegliete 2 carte coperte.')}else if(G.stage==='pick')resolve();else{if(G.hand>=G.cfg.rounds)finish();else newHand()}sync()};
+  if(G.stage==='mem'){G.stage='pick';setT(G.cfg.tPick??30);say('Ecco le 3 carte comuni: scegliete 2 carte coperte.')}else if(G.stage==='pick')resolve();else{if(G.hand>=G.cfg.rounds)finish();else newHand()}sync()};
 const isMe=pid=>pid===myPid;
-function clk(){const el=$('mp-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,MP.remaining())/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.parentElement.classList.toggle('warn',s<=5)}
+function clk(){const el=$('mp-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,MP.remaining())/1000);el.textContent=tfmt(s);el.parentElement.classList.toggle('warn',s<=5)}
 function card(c,big){const red=c.s===1||c.s===2;return'<span class="pcard'+(red?' red':'')+(big?'':' sm')+'">'+RK[c.r-2]+'<i>'+SUITS[c.s]+'</i></span>'}
 MP.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){MP.view();V.gid=G.id}
   const key=G.hand+G.stage;if(V.key!==key){if(G.stage==='mem')V.sel=[];if(V.key&&G.stage==='pick')sfx('bell');if(V.key&&G.stage==='res')sfx(G.res&&G.res.win.includes(myPid)?'coin':'click');V.key=key}
@@ -2924,8 +2984,8 @@ MP.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){MP.vie
 {
 const BOTN=['Bot Gino','Bot Gege','Bot Naxal','Bot Ido','Bot Stella','Bot Park','Bot Won'];
 const COL={r:['Rossa','#e3293f'],g:['Verde','#2fae5b'],b:['Blu','#2a6bd0'],w:['Arcobaleno','linear-gradient(135deg,#e3293f,#ffcf5c,#2fae5b,#2a6bd0,#7457f0)']};
-const MB={title:'Macigno 13',maxP:8,defCfg:()=>({fill:7,dur:60,elim:2}),
-  settings:(c,host)=>[['fill','Giocatori con bot',[[4,'4'],[5,'5'],[6,'6'],[7,'7 (show)'],[8,'8']]],['dur','Tempo per scegliere',[[30,'30 secondi'],[60,'60 secondi'],[180,'3 minuti (show)']]],['elim','Eliminati',[[1,'1'],[2,'2 (show)']]]]
+const MB={title:'Macigno 13',maxP:8,defCfg:()=>({fill:7,dur:60,tTurn:20,elim:2}),
+  settings:(c,host)=>[['fill','Giocatori con bot',[[4,'4'],[5,'5'],[6,'6'],[7,'7 (show)'],[8,'8']]],['dur','Tempo per scegliere',tOpts(TM,180)],['tTurn','Tempo per ogni turno di gioco',tOpts(TQ,20)],['elim','Eliminati',[[1,'1'],[2,'2 (show)']]]]
     .map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join(''),
   fillText:G=>G.players.length+' giocatori'+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'')};
 GAMES.m13=MB;
@@ -2941,7 +3001,7 @@ const P=pid=>G.players.find(p=>p.pid===pid);
 const say=t=>G.log.push(t);
 const sum=s=>G.st[s].reduce((a,c)=>a+c.v,0);
 const freshHand=()=>({cards:[0,1,2,3,4,5,6],chips:{r:2,g:2,b:2,w:1}});
-function setT(s){G.endsAt=Date.now()+s*1000*SP}
+function setT(s){G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)}
 MB.start=function(){g();const ps=G.players.slice(0,8);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length)ps.push({pid:'bot'+b,name:BOTN[b++],bot:true});
   S.G=G={id:Math.random().toString(36).slice(2),phase:'play',cfg:G.cfg,round:1,stage:'submit',first:0,seq:0,log:[],st:{r:[],g:[],b:[]},sub:{},queue:[],passed:[],cur:null,result:null,lastPen:null,
     players:shuffle(ps).map(p=>({pid:p.pid,name:p.name,bot:p.bot,pen:0,penAt:-1,hand:freshHand(),passUsed:false}))};
@@ -2962,7 +3022,7 @@ function reveal(){G.players.forEach(p=>{if(!G.sub[p.pid]){const c=p.bot?botPick(
   say('Round '+G.round+': '+G.queue.map(pid=>P(pid).name+' '+G.sub[pid].card+' '+COL[G.sub[pid].chip][0].toLowerCase()).join(' · '));
   G.stage='place';nextTurn()}
 function nextTurn(){if(!G.queue.length&&!G.passed.length)return endRound();
-  G.cur=G.queue.length?G.queue.shift():G.passed.shift();setT(20);botTurn()}
+  G.cur=G.queue.length?G.queue.shift():G.passed.shift();setT(G.cfg.tTurn??20);botTurn()}
 function botTurn(){const p=P(G.cur);
   if(S.isHost&&p&&p.bot)later(()=>{g();if(G.cur!==p.pid)return;const c=G.sub[p.pid];let s=c.chip;if(s==='w')s=['r','g','b'].sort((a,b)=>(sum(a)+c.card>13)-(sum(b)+c.card>13)||sum(a)-sum(b))[0];
     const over=sum(s)+c.card>13&&G.st[s].length>0;if(over&&!p.passUsed&&G.queue.length&&Math.random()<.8)MB.apply(p.pid,{t:'pass'});else MB.apply(p.pid,{t:'put',s});sync()},1400+Math.random()*1200)}
@@ -2983,7 +3043,7 @@ MB.apply=function(pid,a){g();if(!G||G.phase!=='play')return;const p=P(pid);if(!p
     if(a.t==='pass'){if(p.passUsed)return'Hai già passato in questo round.';if(!G.queue.length&&!G.passed.length)return'Sei l\'ultimo: non puoi passare.';p.passUsed=true;G.passed.unshift(pid);say(p.name+' passa.');nextTurn();return}
     if(a.t==='put'){let s=a.s;if(c.chip!=='w')s=c.chip;if(!['r','g','b'].includes(s))return'Scegli una statuetta.';put(pid,s)}}};
 MB.remaining=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-function clk(){const el=$('m13-tt');if(el&&G&&G.phase==='play'){const s=Math.ceil(Math.max(0,MB.remaining())/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.parentElement.classList.toggle('warn',s<=10)}}
+function clk(){const el=$('m13-tt');if(el&&G&&G.phase==='play'){const s=Math.ceil(Math.max(0,MB.remaining())/1000);el.textContent=tfmt(s);el.parentElement.classList.toggle('warn',s<=10)}}
 MB.loop=function(){g();if(!G||G.phase!=='play')return;clk();
   if(!S.isHost||Date.now()<G.endsAt)return;if(G.stage==='submit')reveal();else if(G.stage==='place'&&G.cur){const c=G.sub[G.cur];MB.apply(G.cur,{t:'put',s:c.chip==='w'?['r','g','b'].sort((a,b)=>sum(a)-sum(b))[0]:c.chip})}sync()};
 /* ---------- view ---------- */
@@ -3087,9 +3147,15 @@ const ICON={
  b:'<svg viewBox="0 0 40 40"><circle cx="18" cy="23" r="13" fill="#3a3842" stroke="#111" stroke-width="2"/><path d="M26 13l4-5" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M31 3l1 3 3-1-2 3 3 2-3 0-1 3-1-3-3 1 2-2-2-3 3 1z" fill="#ff6a3d"/><path d="M11 18a8 8 0 0 1 5-4" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'};
 const MET={g:['#e6b54a','#a9771c','#7d5510'],s:['#cfd4dc','#8d95a1','#5f6672'],c:['#cf7d4a','#8c4720','#62300f']};
 const icon=t=>t==='d'?ICON.d:t==='b'?ICON.b:ICON.coin(MET[t]);
+/* timer configurabili: NOLIM = senza limite (la fase aspetta che tutti abbiano scelto) */
+const NOLIM=9e12;
+function tfmt(s){return s>1e7?'∞':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tLab(v){return v<60?v+' secondi':v%60===0?(v===60?'1 minuto':v/60+' minuti'):v===90?'1 minuto e mezzo':Math.floor(v/60)+' min e '+v%60+' s'}
+function tOpts(vals,show,nolim){return vals.map(v=>[v,tLab(v)+(v===show?' (show)':'')]).concat(nolim===false?[]:[[0,'Senza limite']])}
+window.TQ=[10,15,20,30,45,60,90,120,180,300];window.TM=[15,30,45,60,90,120,180,300,600];window.TL=[60,120,180,300,600,900,1200,1800];window.tOpts=tOpts;window.tfmt=tfmt;window.NOLIM=NOLIM;
 const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('');
 const MG={title:'Mercato Nero delle Gemme',maxP:9,defCfg:()=>({fill:9,rounds:3,tok:3,ex:30}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[5,'5'],[6,'6'],[7,'7'],[8,'8'],[9,'9 (come nello show)']]],['rounds','Round',[[1,'1'],[2,'2'],[3,'3 (show)']]],['tok','Sbirciate a testa',[[1,'1'],[3,'3'],[5,'5']]],['ex','Tempo per ogni scambio',[[20,'20 secondi'],[30,'30 secondi'],[60,'1 minuto'],[180,'3 minuti (show)']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[5,'5'],[6,'6'],[7,'7'],[8,'8'],[9,'9 (come nello show)']]],['rounds','Round',[[1,'1'],[2,'2'],[3,'3 (show)']]],['tok','Sbirciate a testa',[[1,'1'],[3,'3'],[5,'5']]],['ex','Tempo per ogni scambio',tOpts(TM.concat([900]).filter(v=>v>=20||v===15),180)]]),
   fillText:G=>G.players.length+' giocatori'+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'')+(G.cfg.fill<9?' · con meno di 9 giocatori alcune carte restano fuori dal gioco':'')};
 GAMES.mg=MG;
 const V={gid:null,logN:0,key:null,tgt:null,spy:false,bid:0,ready:false,swapKey:null,hide:{},hideUntil:0,fxKey:null,fxT:0,fxOn:false,fxE:0};
@@ -3098,7 +3164,7 @@ MG.reset=function(){MG.view()};
 let G;const g=()=>G=S.G;
 const P=pid=>G.players.find(p=>p.pid===pid);
 const say=t=>G.log.push(t);
-const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const R=n=>Math.random()*n|0;
 const sk=s=>'p'+s;
 const isB=c=>c>=0&&DECK[c][0]==='b';
@@ -3186,7 +3252,7 @@ MG.redact=(C,pid)=>{if(C.stage!=='reveal'){for(const k in C.slot)C.slot[k]=-1;C.
 MG.needsMe=()=>{const G=S.G,s=G.players.findIndex(p=>p.pid===myPid);return G.stage==='ex'&&G.order[G.turn]===s};
 
 /* --- view --- */
-function clk(){const el=$('mg-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,MG.remaining())/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.parentElement.classList.toggle('warn',s<=5&&G.stage!=='reveal')}
+function clk(){const el=$('mg-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,MG.remaining())/1000);el.textContent=tfmt(s);el.parentElement.classList.toggle('warn',s<=5&&G.stage!=='reveal')}
 function face(c,cls,st){const sa=st?' style="'+st+'"':'';if(c==null||c<0)return'<span class="gem back '+(cls||'')+'"'+sa+'></span>';const[t,v]=DECK[c];
   return'<span class="gem f-'+t+' '+(cls||'')+'"'+sa+' title="'+TY[t]+' '+v+'"><i class="gi">'+icon(t)+'</i><b>'+(v<0?'−'+(-v):v)+'</b><small>'+TY[t]+'</small></span>'}
 const MC={d:'#9fe4f1',g:'#e6b54a',s:'#cfd4dc',c:'#e09366',b:'#ff6a3d'};
@@ -3331,17 +3397,17 @@ function genQuestion(){const all=combos();for(let t=0;t<60;t++){const deck=LET.s
   return null}
 const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data-k="'+k+'" '+(host?'':'disabled')+'>'+o.map(([v,t])=>'<option value="'+v+'" '+(c[k]===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>').join('');
 const CS={title:'Codice segreto',maxP:8,defCfg:()=>({fill:4,qs:5,qt:180,help:0}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4 (come nello show)'],[6,'6'],[8,'8']]],['qs','Domande',[[3,'3'],[5,'5'],[7,'7']]],['qt','Tempo per domanda',[[90,'1 minuto e mezzo'],[180,'3 minuti'],[300,'5 minuti']]],['help','Verifica mentre scegli',[[0,'No, come nello show'],[1,'Sì, segna le condizioni rispettate']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4 (come nello show)'],[6,'6'],[8,'8']]],['qs','Domande',[[3,'3'],[5,'5'],[7,'7']]],['qt','Tempo per domanda',tOpts([60,90,120,180,300,600,900],null)],['help','Verifica mentre scegli',[[0,'No, come nello show'],[1,'Sì, segna le condizioni rispettate']]]]),
   fillText:G=>G.players.length+' giocatori'+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'')};
 GAMES.cs=CS;
 const V={gid:null,key:null,sel:[]};CS.view=function(){Object.assign(V,{key:null,sel:[]})};CS.reset=function(){CS.view()};
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 CS.start=function(){g();const ps=G.players.slice(0,8);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length)ps.push({pid:'bot'+b,name:BOTN[b++],bot:true});
   S.G=G={id:Math.random().toString(36).slice(2),phase:'play',cfg:G.cfg,q:0,stage:'q',deck:null,conds:null,ans:null,out:{},win:null,log:[],endsAt:0,botAt:{},result:null,
     players:ps.map(p=>({pid:p.pid,name:p.name,bot:p.bot,pts:0,skill:+rnd(.7,1.5).toFixed(2)}))};CS.view();V.gid=G.id;newQ()};
 function newQ(){G.q++;const q=genQuestion();G.deck=q.deck;G.conds=q.conds;G.ans=q.ans;G.out={};G.win=null;G.stage='q';setT(G.cfg.qt);G.t0=Date.now();planBots();
   say('Domanda '+G.q+': trova le 4 lettere, in ordine alfabetico, che rispettano tutte le condizioni.')}
-function planBots(){G.botAt={};G.players.forEach(p=>{if(p.bot&&!G.out[p.pid])G.botAt[p.pid]=Date.now()+rnd(.25,1.1)*G.cfg.qt*1000*p.skill*SP})}
+function planBots(){G.botAt={};G.players.forEach(p=>{if(p.bot&&!G.out[p.pid])G.botAt[p.pid]=Date.now()+rnd(.25,1.1)*(G.cfg.qt||180)*1000*p.skill*SP})}
 CS.resume=function(){g();V.gid=null;if(G.stage==='q')planBots()};
 const code=cb=>cb.map(i=>LET[i]).join('');
 function closeQ(win){G.stage='res';G.win=win||null;setT(9);say(win?P(win).name+' trova il codice '+code(G.ans)+': +1 punto.':'Nessuno ha trovato il codice: era '+code(G.ans)+'.')}
@@ -3359,7 +3425,7 @@ CS.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost)return;
   sync()};
 CS.redact=(C,pid)=>{if(C.stage==='q')C.ans=null;C.players.forEach(p=>{if(p.pid!==pid)p.skill=0});C.botAt={};return C};
 CS.needsMe=()=>S.G.stage==='q'&&!S.G.out[myPid];
-function clk(){const el=$('cs-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,CS.remaining())/1000);el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.parentElement.classList.toggle('warn',s<=15&&G.stage==='q')}
+function clk(){const el=$('cs-tt');if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,CS.remaining())/1000);el.textContent=tfmt(s);el.parentElement.classList.toggle('warn',s<=15&&G.stage==='q')}
 const card=(i,cls)=>{const x=G.deck[i];return'<button class="cscard '+(cls||'')+'" data-i="'+i+'" style="--cc:'+COL[x.c][1]+'" aria-label="'+LET[i]+' '+(i+1)+', '+COL[x.c][0]+', '+SHP[x.s][0]+'"><span class="csl">'+LET[i]+'</span><span class="css">'+SHP[x.s][1]+'</span><b>'+(i+1)+'</b></button>'};
 CS.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CS.view();V.gid=G.id}
   const over=G.phase==='over',me=P(myPid),key=G.q+G.stage;if(V.key!==key){if(V.key&&G.stage==='res')sfx(G.win===myPid?'coin':'bell');V.key=key;if(G.stage==='q')V.sel=[]}
@@ -3386,7 +3452,7 @@ CS.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CS.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -3394,7 +3460,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -3480,8 +3546,8 @@ if(!window.__clp){window.__clp=1;
 
 const CN={b:['nera','nere'],w:['bianca','bianche']};
 const cn=(c,n)=>n===1?CN[c][0]:CN[c][1];
-const SVG={title:'Salvadanaio',maxP:5,defCfg:()=>({fill:4,goal:5,tEst:20}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4 (come nello show)'],[5,'5']]],['goal','Punti per chiudere la partita',[[3,'3'],[5,'5 (come nello show)'],[7,'7']]],['tEst','Tempo per la stima',[[20,'20 secondi (come nello show)'],[30,'30 secondi'],[45,'45 secondi']]]]),
+const SVG={title:'Salvadanaio',maxP:5,defCfg:()=>({fill:4,goal:5,tIns:30,tEst:20,tChalAns:90}),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4 (come nello show)'],[5,'5']]],['goal','Punti per chiudere la partita',[[3,'3'],[5,'5 (come nello show)'],[7,'7']]],['tIns','Tempo per inserire le monete',tOpts([15,20,30,45,60,90,120],null)],['tEst','Tempo per la stima',tOpts([10,15,20,30,45,60,90],20)],['tChalAns','Tempo per rispondere alla sfida',tOpts([30,60,90,120,180,300],null)]]),
   fillText:fillT};
 GAMES.sv=SVG;
 const V={gid:null,w:1,b:0,to:null,n:null,seenSeq:0,seenAt:0,revKey:null,chal:{},anim:null,lastPos:{}};
@@ -3495,7 +3561,7 @@ SVG.start=function(){g();const ps=shuffle(seat(5));
   G.players.forEach(p=>{if(p.bot)G.mem[p.pid]={}});deal();SVG.view();V.gid=G.id;
   say('Ordine di gioco estratto: '+G.players.map(p=>p.name).join(', ')+'.');say(P(G.act).name+' è il primo giocatore e ha anche il salvadanaio '+pig(P(G.act).high).lab+'.');
   toIns()};
-function toIns(){G.stage='ins';G.cur=null;setT(30);plan()}
+function toIns(){G.stage='ins';G.cur=null;setT(G.cfg.tIns??30);plan()}
 SVG.remaining=remOf;
 SVG.resume=function(){g();V.gid=null;plan()};
 function plan(){G.botAt={};const now=Date.now(),T=ms=>now+ms*SP;
@@ -3540,7 +3606,7 @@ SVG.apply=function(pid,a){g();if(!G||G.phase!=='play')return;const p=P(pid);if(!
     if(!a.to||a.to===pid||!P(a.to))return'Scegli a chi passare il salvadanaio.';ins(p,w,b,a.to);return}
   if(a.t==='est'){if(G.stage!=='est'||G.cur.to!==pid)return'Non tocca a te stimare.';const n=a.n|0;if(n<0||n>99)return'Numero non valido.';est(p,n);return}
   if(a.t==='doubt'){if(G.stage!=='doubt')return'Il tempo per dubitare è finito.';if(G.cur.to===pid)return'Non puoi dubitare della tua stima.';doubt(pid);return}
-  if(a.t==='chal'){if(G.stage!=='chal'||G.chal.pid!==pid)return;if(a.go){G.stage='chalans';setT(90);plan();say(p.name+' lancia la sfida: deve dire quante bianche e nere ci sono in ogni salvadanaio.')}else{say(p.name+' non lancia la sfida.');doReset()}return}
+  if(a.t==='chal'){if(G.stage!=='chal'||G.chal.pid!==pid)return;if(a.go){G.stage='chalans';setT(G.cfg.tChalAns??90);plan();say(p.name+' lancia la sfida: deve dire quante bianche e nere ci sono in ogni salvadanaio.')}else{say(p.name+' non lancia la sfida.');doReset()}return}
   if(a.t==='chalans'){if(G.stage!=='chalans'||G.chal.pid!==pid)return;chalAns(p,a.ans||{});if(!end()){}return}};
 SVG.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost)return;const now=Date.now();
   for(const pid in G.botAt)if(now>=G.botAt[pid]){delete G.botAt[pid];botAct(P(pid));sync();return}
@@ -3655,7 +3721,7 @@ SVG.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){SVG.v
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -3663,7 +3729,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -3751,7 +3817,7 @@ const SH3=['t','c','s'],ART={t:'sui triangoli',c:'sui cerchi',s:'sulle stelle'},
 const COINS=[1,1,1,2,2,2,3,3,5,10];
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 const BA={title:'Bingo all\'asta',maxP:8,defCfg:()=>({fill:7,tok:0,tPick:40,tBid:50}),showCfg:()=>({tok:1}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[5,'5'],[6,'6'],[7,'7 (come nello show)'],[8,'8']]],['tPick','Tempo per scegliere la figura',[[25,'25 secondi'],[40,'40 secondi'],[90,'1 minuto e mezzo']]],['tBid','Tempo per l\'offerta',[[30,'30 secondi'],[50,'50 secondi'],[90,'1 minuto e mezzo']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[5,'5'],[6,'6'],[7,'7 (come nello show)'],[8,'8']]],['tPick','Tempo per scegliere la figura',tOpts([15,25,40,60,90,120,180,300],null)],['tBid','Tempo per l\'offerta',tOpts([20,30,50,60,90,120,180,300],null)]]),
   fillText:fillT};
 GAMES.ba=BA;
 const V={gid:null,pick:null,bid:[],tok:false,key:null,revKey:null};
@@ -3764,7 +3830,7 @@ BA.start=function(){g();const ps=seat(8);
   BA.view();V.gid=G.id;say('Bingo all\'asta: 7 round. Ognuno ha 30 won in monete, una cartella e 7 biglietti.');newRound()};
 BA.remaining=remOf;BA.resume=function(){g();V.gid=null;plan()};
 function newRound(){G.round++;G.stage='pick';G.players.forEach(p=>{p.pick=null;p.bid=null;p.ready=false});setT(G.cfg.tPick);say('Round '+G.round+': scegliete in segreto la figura.');plan()}
-function plan(){G.botAt={};const now=Date.now();const span=G.stage==='pick'?G.cfg.tPick:G.cfg.tBid;
+function plan(){G.botAt={};const now=Date.now();const span=(G.stage==='pick'?G.cfg.tPick:G.cfg.tBid)||40;
   if(G.stage==='pick'||G.stage==='bid')G.players.forEach(p=>{if(p.bot&&!p.ready)G.botAt[p.pid]=now+rnd(.1,.55)*span*1000*SP})}
 const need=(p,s)=>p.card.filter(x=>x===s).length;
 function toBid(){G.players.forEach(p=>{if(!p.pick){p.pick=pick(SH3);p.auto=true}p.ready=false});G.stage='bid';setT(G.cfg.tBid);
@@ -3868,7 +3934,7 @@ BA.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){BA.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -3876,7 +3942,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -3962,7 +4028,7 @@ if(!window.__clp){window.__clp=1;
 
 const N=7,PC=['#3f7fe0','#f2c230','#e3394a','#2fb36b'],PCN=['blu','giallo','rosso','verde'];
 const WG={title:'Muro-Go II',maxP:4,defCfg:()=>({fill:3,tTurn:60,fin:0}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3 (come nello show)'],[4,'4']]],['tTurn','Tempo per turno',[[30,'30 secondi'],[60,'1 minuto'],[90,'1 minuto e mezzo (show)']]],['fin','Variante',[[0,'Normale: 2 pedine a testa, uno spaccamuro'],[1,'Finale a due: 4 pedine, niente spaccamuro']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3 (come nello show)'],[4,'4']]],['tTurn','Tempo per turno',tOpts(TQ,90)],['fin','Variante',[[0,'Normale: 2 pedine a testa, uno spaccamuro'],[1,'Finale a due: 4 pedine, niente spaccamuro']]]]),
   fillText:G=>G.cfg.fin?'Si gioca in 2: '+(G.players.length<2?'un bot completerà il tavolo':'tavolo pronto'):fillT(G)};
 GAMES.wg=WG;
 const V={gid:null,sel:null,brk:false,key:null,prev:{},anim:0};
@@ -4111,7 +4177,7 @@ WG.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){WG.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -4119,7 +4185,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -4209,7 +4275,7 @@ const START=[[-4,-3,2,1],[9,8,7,6,5],[13,12,11,10],[16,15,14],[],[]];const B=e=>
 const OPC={n:'#5b3fb8',['+']:'#d63a3a',['-']:'#2f9e57',x:'#e2b21f'};
 const lab=b=>b.op==='n'?String(b.v):b.op==='x'?'×'+b.v:(b.op==='-'?'−':'+')+b.v;
 const TE={title:'Torre delle equazioni',maxP:4,defCfg:()=>({fill:3,goal:7,tDecl:90,tExtra:30,tBuild:120}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3 (come nello show)'],[4,'4']]],['goal','Punti per vincere',[[5,'5'],[7,'7 (come nello show)']]],['tDecl','Tempo per dichiarare',[[60,'1 minuto'],[90,'1 minuto e mezzo'],[300,'5 minuti (show)']]],['tBuild','Tempo per costruire',[[60,'1 minuto'],[120,'2 minuti (show)']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3 (come nello show)'],[4,'4']]],['goal','Punti per vincere',[[5,'5'],[7,'7 (come nello show)']]],['tDecl','Tempo per dichiarare',tOpts([30,60,90,180,300,600],300,false)],['tExtra','Tempo per rilanciare dopo una dichiarazione',tOpts([10,20,30,45,60,90],null,false)],['tBuild','Tempo per costruire',tOpts([30,60,90,120,180,300],120)]]),
   fillText:fillT};
 GAMES.te=TE;
 const V={gid:null,sel:null,flip:false,n:null,key:null,seq:0};
@@ -4249,7 +4315,7 @@ function newRound(){const t=genTarget();if(!t){say('Non trovo un nuovo obiettivo
 function plan(){G.botAt={};const now=Date.now();
   if(G.stage==='decl'||G.stage==='extra'){const best=G.decl.length?Math.min(...G.decl.map(d=>d.n)):99;
     G.players.forEach(p=>{if(!p.bot||G.decl.some(d=>d.pid===p.pid))return;const know=Math.random()<Math.min(.85,.45*p.sk+(G.min<=2?.3:0));if(!know)return;if(G.min>=best)return;
-      const span=(G.stage==='decl'?G.cfg.tDecl:G.cfg.tExtra)*1000*SP;G.botAt[p.pid]=now+span*rnd(.15,.9)/Math.max(.6,p.sk)*(G.stage==='decl'?.5+G.min*.15:1)})}
+      const span=(G.stage==='decl'?G.cfg.tDecl:G.cfg.tExtra||30)*1000*SP;G.botAt[p.pid]=now+span*rnd(.15,.9)/Math.max(.6,p.sk)*(G.stage==='decl'?.5+G.min*.15:1)})}
   else if(G.stage==='build'){const b=P(G.builder);if(b.bot)G.botAt[b.pid]=now+rnd(2500,4500)*SP}}
 function declare(p,n){const extra=G.stage==='extra';G.decl.push({pid:p.pid,n,extra});say(p.name+' dichiara '+n+(n===1?' mossa':' mosse')+(extra?' nel tempo aggiuntivo.':'.'));
   if(!extra){G.stage='extra';setT(G.cfg.tExtra);say('Gli altri hanno '+G.cfg.tExtra+' secondi per dichiarare meno mosse.')}plan()}
@@ -4285,7 +4351,7 @@ function clk(){clkEl('te-tt',G.stage==='extra'?5:10)}
 /* ---------- grafica ---------- */
 function towersHTML(canAct){const sel=V.sel;return G.st.map((a,s)=>{const hs=sel&&sel.s===s?sel.k:0;
     return'<div class="tetw'+(canAct&&sel&&sel.s!==s?' tgt':'')+'" data-slot="'+s+'"><div class="testack">'+a.map((id,i)=>{const b=B(id),up=i>=a.length-hs;
-      return'<button data-fk="te'+Math.abs(id)+'" class="teb'+(id<0?' inv':'')+(up?' up':'')+(up&&V.flip?' fl':'')+'" data-s="'+s+'" data-k="'+(a.length-i)+'" style="--bc:'+OPC[b.op]+'" '+(canAct?'':'tabindex="-1"')+' aria-label="Blocco '+lab(b)+'">'+lab(b)+'</button>'}).join('')+'</div><div class="tebase">=</div></div>'}).join('')}
+      return'<button data-fk="te'+Math.abs(id)+'" class="teb'+(id<0?' inv':'')+(up?' up':'')+(up&&V.flip?' fl':'')+'" data-s="'+s+'" data-k="'+(a.length-i)+'" style="--bc:'+OPC[b.op]+'" data-op="'+b.op+'" '+(canAct?'':'tabindex="-1"')+' aria-label="Blocco '+lab(b)+'">'+lab(b)+'</button>'}).join('')+'</div><div class="tebase">=</div></div>'}).join('')}
 TE.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){TE.view();V.gid=G.id}
   const over=G.phase==='over',me=P(myPid),stg=G.stage,key=G.round+stg;if(V.key!==key){V.key=key;V.sel=null;V.flip=false;V.n=null;if(stg==='res')sfx(G.res&&G.res.ok?'coin':'bad');if(stg==='build'&&G.builder===myPid)sfx('turn')}
   const build=stg==='build'&&G.builder===myPid&&!over;
@@ -4320,7 +4386,7 @@ TE.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){TE.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -4328,7 +4394,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -4414,7 +4480,7 @@ if(!window.__clp){window.__clp=1;
 
 const SHADE=[0,1,2,3,2,1,0],SC=['#232328','#70727b','#c3c5cc','#f4f4f6'],SCN=['nera','grigia','chiara','bianca'];
 const GD={title:'Gradazione',maxP:2,defCfg:()=>({fill:2,tSet:120,tPick:30}),
-  settings:(c,h)=>sel(c,h,[['tSet','Tempo per riempire le coppette',[[60,'1 minuto'],[120,'2 minuti'],[300,'5 minuti (show)']]],['tPick','Tempo per scegliere la coppetta',[[20,'20 secondi'],[30,'30 secondi'],[60,'1 minuto']]]]),
+  settings:(c,h)=>sel(c,h,[['tSet','Tempo per riempire le coppette',tOpts([30,60,120,180,300,600],300)],['tPick','Tempo per scegliere la coppetta',tOpts(TQ,null)]]),
   fillText:G=>'Uno contro uno'+(G.players.length<2?' · un bot completerà il tavolo':'')};
 GAMES.gd=GD;
 const V={gid:null,sel:0,cups:null,key:null,revK:null};
@@ -4519,7 +4585,7 @@ GD.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){GD.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -4527,7 +4593,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -4615,7 +4681,7 @@ const DECK=(()=>{const d=[];[[7,1],[6,2],[5,3],[4,4],[3,5],[2,6],[1,7],[-1,7]].f
 /* su schermi stretti i posti stanno su tre lati del tavolo invece che su un arco */
 const NARROW={2:[[18,46],[82,46]],3:[[18,58],[50,14],[82,58]],4:[[18,64],[24,22],[76,22],[82,64]],5:[[17,68],[20,38],[50,11],[80,38],[83,68]],6:[[17,72],[17,45],[30,15],[70,15],[83,45],[83,72]],7:[[17,74],[17,50],[22,24],[50,9],[78,24],[83,50],[83,74]]};
 const CT={title:'Carta Stop',maxP:7,defCfg:()=>({fill:5,chips:30,hands:0,tAct:25}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6'],[7,'7']]],['chips','Fiche a testa',[[10,'10'],[20,'20'],[30,'30 (show)'],[50,'50'],[75,'75'],[100,'100'],[200,'200']]],['hands','Fine partita',[[0,'Quando resta un solo giocatore (show)'],[15,'Dopo 15 mani'],[30,'Dopo 30 mani']]],['tAct','Tempo per decidere',[[15,'15 secondi'],[25,'25 secondi'],[45,'45 secondi']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6'],[7,'7']]],['chips','Fiche a testa',[[10,'10'],[20,'20'],[30,'30 (show)'],[50,'50'],[75,'75'],[100,'100'],[200,'200']]],['hands','Fine partita',[[0,'Quando resta un solo giocatore (show)'],[15,'Dopo 15 mani'],[30,'Dopo 30 mani']]],['tAct','Tempo per decidere',tOpts([10,15,20,25,30,45,60,90,120,180],null)]]),
   fillText:fillT};
 GAMES.ct=CT;
 const V={gid:null,raise:null,key:null,showK:null,die:null,hand:0,seen:new Set(),seenNext:new Set()};
@@ -4639,6 +4705,10 @@ function plan(){G.botAt={};const now=Date.now();
   if(G.stage==='show')inHand().forEach(p=>{if(p.bot&&p.pick==null)G.botAt[p.pid]=now+rnd(1200,4000)*SP});
   else if(G.turn){const p=P(G.turn);if(p.bot)G.botAt[p.pid]=now+rnd(1300,3600)*SP}}
 /* ---- giro di puntate ---- */
+/* rilanci rapidi: un tocco e la puntata parte */
+const quickRaise=(c,lvl,pot)=>{const opts=[],add=(to,l)=>{to=Math.min(c,to);if(to>lvl&&to<c&&!opts.some(o=>o[0]===to))opts.push([to,l])};
+  add(lvl+2,'+2');add(lvl+5,'+5');add(lvl+10,'+10');if(pot>0){add(lvl+Math.ceil(pot/2),'½ piatto');add(lvl+pot,'Piatto')}
+  return'<div class="ctquick"><span class="mute small">Rilancio rapido</span>'+opts.map(([to,l])=>'<button class="sm" data-rq="'+to+'" title="Rilancia a '+to+'">'+l+' <small>('+to+')</small></button>').join('')+'<button class="sm allin" data-rq="'+c+'" title="Punta tutto quello che si può in questo giro">All-in '+c+'</button></div>'};
 const cap=()=>Math.min(...inHand().map(p=>p.chips+p.cb));
 function startBet(which){G.stage=which;G.lvl=0;inHand().forEach(p=>p.cb=0);G.need=order().filter(p=>p.chips>0).map(p=>p.pid);
   if(inHand().length<2||G.need.length===0||cap()===0){endBet();return}G.turn=G.need[0];setT(G.cfg.tAct);plan()}
@@ -4746,7 +4816,7 @@ CT.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CT.vie
     if(stg==='show'){h='<div class="phead"><h2>Scopri una carta</h2>'+tmr('ct-tt')+'</div>';h+=me.pick!=null?'<p class="ok">Fatto. Aspetta gli altri.</p>':'<p>Il limite è <b>'+G.limit+'</b>. Scegli quale delle tue tre carte mostrare a tutti: le altre restano coperte fino alla fine.</p><div class="ctmine">'+me.hand.map((c,i)=>'<button class="ctpick" data-open="'+i+'">'+cardH(c)+'</button>').join('')+'</div>'}
     else if(stg==='bet1'||stg==='bet2'){const my=G.turn===myPid,toCall=G.lvl-me.cb,c=cap();if(V.raise==null||V.raise<=G.lvl)V.raise=Math.min(c,G.lvl+1);
       h='<div class="phead"><h2>'+(my?'Tocca a te puntare':'Punta '+esc(P(G.turn).name))+'</h2>'+tmr('ct-tt')+'</div><p>Le tue carte fanno <b>'+t+'</b> su un limite di <b>'+G.limit+'</b>'+(t>G.limit?' — hai già superato il limite.':'.')+' '+(stg==='bet1'?'Primo giro di puntate.':'Ultimo giro di puntate prima di scoprire le carte.')+'</p>';
-      if(my&&!me.fold)h+='<div class="row"><button id="ct-fold">Passo</button><button class="pri" id="ct-call">'+(toCall>0?'Vedo ('+toCall+')':'Resto')+'</button>'+(c>G.lvl?'<span class="ctraise"><button class="sm" id="ct-rm" aria-label="Meno">−</button><b>'+V.raise+'</b><button class="sm" id="ct-rp" aria-label="Più">+</button><button id="ct-raise">Rilancio a '+V.raise+'</button></span>':'')+'</div><p class="mute small">Puntata più alta del giro: '+G.lvl+'. Nessuno può puntare più delle fiche di chi ne ha meno ('+c+').</p>'}
+      if(my&&!me.fold)h+='<div class="row"><button id="ct-fold">Passo</button><button class="pri" id="ct-call">'+(toCall>0?'Vedo ('+toCall+')':'Resto')+'</button>'+(c>G.lvl?'<span class="ctraise"><button class="sm" id="ct-rm" aria-label="Meno">−</button><b>'+V.raise+'</b><button class="sm" id="ct-rp" aria-label="Più">+</button><button id="ct-raise">Rilancio a '+V.raise+'</button></span>':'')+'</div>'+(my&&!me.fold&&c>G.lvl?quickRaise(c,G.lvl,G.pot):'')+'<p class="mute small">Puntata più alta del giro: '+G.lvl+'. Nessuno può puntare più delle fiche di chi ne ha meno ('+c+').</p>'}
     else if(stg==='hit'){const my=G.turn===myPid,pb=Math.round(pBustMe(me)*100);h='<div class="phead"><h2>'+(my?'Carta o stop?':'Sceglie '+esc(P(G.turn).name))+'</h2>'+tmr('ct-tt')+'</div><p>Hai <b>'+t+'</b> su <b>'+G.limit+'</b>'+(t>G.limit?': hai superato il limite, ma puoi ancora chiedere carta. Solo un −1 ti fa scendere.':'.')+' Le carte aggiuntive sono scoperte per tutti.</p>';
       if(my)h+='<div class="row"><button class="pri" id="ct-hit">Carta</button><button id="ct-stop">Stop</button><span class="mute small">'+(t>G.limit?'Con le carte che conosci, la probabilità che esca un −1 è circa '+pNegMe(me)+'%.':'Con le carte che conosci, la probabilità di sforare con una carta è circa '+pb+'%.')+'</span></div>';
       else if(me.stop)h+='<p class="mute">Hai detto stop.</p>'}
@@ -4758,6 +4828,7 @@ CT.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CT.vie
   $('ct-panel').querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{sfx('swish');act({t:'open',i:+b.dataset.open})});
   on('ct-fold',()=>{sfx('tick');act({t:'bet',k:'fold'})});on('ct-call',()=>{sfx('coin');act({t:'bet',k:'call'})});
   on('ct-rm',()=>{V.raise=Math.max(G.lvl+1,V.raise-1);CT.render()});on('ct-rp',()=>{V.raise=Math.min(cap(),V.raise+1);CT.render()});on('ct-raise',()=>{sfx('coin');act({t:'bet',k:'raise',to:V.raise})});
+  $('ct-panel').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{sfx('coin');act({t:'bet',k:'raise',to:+b.dataset.rq})});
   on('ct-hit',()=>{sfx('swish');act({t:'hit',draw:true})});on('ct-stop',()=>{sfx('tick');act({t:'hit',draw:false})});
   clk()};
 function pNegMe(p){const pool=DECK.slice();G.players.forEach(q=>q.hand.forEach(c=>{if(c.v!=null&&(q===p||c.open)){const i=pool.indexOf(c.v);if(i>=0)pool.splice(i,1)}}));return Math.round(pool.filter(v=>v<0).length/Math.max(1,pool.length)*100)}
@@ -4767,7 +4838,7 @@ function pBustMe(p){const pool=DECK.slice();G.players.forEach(q=>q.hand.forEach(
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -4775,7 +4846,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -4861,7 +4932,7 @@ if(!window.__clp){window.__clp=1;
 
 const N=13,DIRS=[[0,1],[1,0],[1,1],[1,-1]];
 const FA={title:'Forza 5 all\'asta',maxP:2,defCfg:()=>({fill:2,tChoose:45,tBid:45}),
-  settings:(c,h)=>sel(c,h,[['tChoose','Tempo per scegliere le 3 intersezioni',[[30,'30 secondi'],[45,'45 secondi'],[90,'1 minuto e mezzo (show)']]],['tBid','Tempo per puntare',[[30,'30 secondi'],[45,'45 secondi'],[90,'1 minuto e mezzo (show)']]]]),
+  settings:(c,h)=>sel(c,h,[['tChoose','Tempo per scegliere le 3 intersezioni',tOpts(TQ,90)],['tBid','Tempo per puntare',tOpts(TQ,90)]]),
   fillText:G=>'Uno contro uno'+(G.players.length<2?' · un bot completerà il tavolo':'')};
 GAMES.fa=FA;
 const V={gid:null,a:null,hov:null,bid:[1,1,1],key:null,anim:0};
@@ -4959,7 +5030,7 @@ FA.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){FA.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -4967,7 +5038,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -5052,7 +5123,7 @@ if(!window.__clp){window.__clp=1;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setTimeout(setup,0)}
 
 const CC={title:'Circuito chiuso',maxP:8,defCfg:()=>({fill:4,size:6,np:1,tLim:300}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4 (come nello show)'],[6,'6'],[8,'8']]],['size','Griglia',[[5,'5×5 · facile'],[6,'6×6'],[7,'7×7 · difficile']]],['np','Rompicapi',[[1,'1 (come nello show)'],[3,'3, sommando i tempi']]],['tLim','Tempo massimo',[[180,'3 minuti'],[300,'5 minuti'],[600,'10 minuti']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4 (come nello show)'],[6,'6'],[8,'8']]],['size','Griglia',[[5,'5×5 · facile'],[6,'6×6'],[7,'7×7 · difficile']]],['np','Rompicapi',[[1,'1 (come nello show)'],[3,'3, sommando i tempi']]],['tLim','Tempo massimo',tOpts(TL,null)]]),
   fillText:fillT};
 GAMES.cc=CC;
 const V={gid:null,e:{},x:{},mode:'line',key:null,lock:0,bad:null};
@@ -5098,7 +5169,7 @@ CC.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost)return;
   sync()};
 CC.redact=C=>{if(C.pz)C.pz=Object.assign({},C.pz,{sol:C.stage==='rev'?C.pz.sol:null});C.players.forEach(p=>p.sk=0);C.botAt={};return C};
 CC.needsMe=()=>{const G=S.G,me=G.players.find(p=>p.pid===myPid);return!!me&&G.stage==='play'&&!me.done};
-function clk(){clkEl('cc-tt',30);const el=$('cc-up');if(el&&G&&G.stage==='play'){const me=P(myPid);const ms=me&&me.done?me.time:(S.isHost?Date.now()-G.t0:(G.cfg.tLim*1000*SP-remOf()));el.textContent=fmtS(Math.max(0,Math.round(ms/1000/SP)))}}
+function clk(){clkEl('cc-tt',30);const el=$('cc-up');if(el&&G&&G.stage==='play'){const me=P(myPid);const ms=me&&me.done?me.time:(S.isHost||!G.cfg.tLim?Date.now()-G.t0:(G.cfg.tLim*1000*SP-remOf()));el.textContent=fmtS(Math.max(0,Math.round(ms/1000/SP)))}}
 /* ---------- grafica ---------- */
 const CS=56,PD=22;
 function gridSVG(showSol){const pz=G.pz,W=pz.W,H=pz.H,w=PD*2+CS*W,h=PD*2+CS*H,E=showSol?new Set(pz.sol||[]):null;
@@ -5142,7 +5213,7 @@ CC.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CC.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -5150,7 +5221,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -5235,7 +5306,7 @@ if(!window.__clp){window.__clp=1;
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setTimeout(setup,0)}
 
 const CR={title:'Conta i rettangoli',maxP:8,defCfg:()=>({fill:4,tLim:180,solo:5}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4'],[6,'6'],[8,'8']]],['tLim','Tempo per griglia',[[120,'2 minuti'],[180,'3 minuti'],[300,'5 minuti (show)']]],['solo','Griglie (da solo)',[[3,'3'],[5,'5'],[8,'8']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4'],[6,'6'],[8,'8']]],['tLim','Tempo per griglia',tOpts([60,120,180,300,600,900],300)],['solo','Griglie (da solo)',[[3,'3'],[5,'5'],[8,'8']]]]),
   fillText:fillT};
 GAMES.cr=CR;
 const V={gid:null,n:'',a:null,b:null,key:null};
@@ -5301,7 +5372,7 @@ CR.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CR.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -5309,7 +5380,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -5425,11 +5496,11 @@ function flagSVG(i){const[,t,d]=FL[i];let s='';
   else if(t==='b'){const n=d[0].length;d[0].forEach((c,k)=>s+='<rect y="'+(20/n*k)+'" width="30" height="'+(20/n+.05)+'" fill="'+c+'"/>');s+='<rect width="'+(n===3?7.5:10)+'" height="20" fill="'+d[1]+'"/>'}
   else if(t==='ld'){s='<rect width="30" height="20" fill="'+d[0]+'"/><rect y="5" width="30" height="10" fill="'+d[1]+'"/><circle cx="15" cy="10" r="4" fill="'+d[2]+'"/>'}
   return'<svg class="bmf" viewBox="0 0 30 20" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>'}
-const BM={title:'Bandiere del mondo',maxP:8,defCfg:()=>({fill:4,rounds:3,names:0}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4'],[6,'6'],[8,'8']]],['rounds','Round',[[1,'1'],[3,'3 (come nello show)'],[5,'5']]],['names','Nomi dei paesi',[[0,'Nascosti, come nello show'],[1,'Visibili sotto le bandiere']]]]),
+const BM={title:'Bandiere del mondo',maxP:8,defCfg:()=>({fill:4,rounds:3,tPick:60,names:0}),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[1,'Da solo'],[2,'2'],[4,'4'],[6,'6'],[8,'8']]],['rounds','Round',[[1,'1'],[3,'3 (come nello show)'],[5,'5']]],['tPick','Tempo per ritrovarle',tOpts([30,45,60,90,120,180,300],null)],['names','Nomi dei paesi',[[0,'Nascosti, come nello show'],[1,'Visibili sotto le bandiere']]]]),
   fillText:fillT};
 GAMES.bm=BM;
-const SHOW_S=37,PICK_S=60;
+const SHOW_S=37,PICK_S=()=>G.cfg.tPick??60;
 const V={gid:null,sel:[],key:null};
 BM.view=function(){Object.assign(V,{sel:[],key:null})};BM.reset=BM.view;
 BM.start=function(){g();const ps=seat(8);
@@ -5449,7 +5520,7 @@ BM.loop=function(){g();if(!G||G.phase!=='play')return;clk();if(!S.isHost)return;
   for(const pid in G.botAt)if(now>=G.botAt[pid]){delete G.botAt[pid];const p=P(pid);const k=[0,1,2,3,4].filter(()=>Math.random()<p.sk).length;
     const right=shuffle(G.ans.slice()).slice(0,k),wrong=shuffle(G.grid.filter(i=>!G.ans.includes(i))).slice(0,5-k);p.sel=right.concat(wrong);p.ok=true;if(G.players.every(q=>q.ok))score();sync();return}
   if(now<G.endsAt)return;
-  if(G.stage==='show'){G.stage='pick';setT(PICK_S);say('Trova le cinque bandiere che hai visto.');plan()}
+  if(G.stage==='show'){G.stage='pick';setT(PICK_S());say('Trova le cinque bandiere che hai visto.');plan()}
   else if(G.stage==='pick')score();
   else if(G.stage==='rev'){if(G.round>=G.cfg.rounds)finish();else next()}
   sync()};
@@ -5487,7 +5558,7 @@ BM.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){BM.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -5495,7 +5566,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -5583,7 +5654,7 @@ const W=7,H=5,SIDE=['#d63a3a','#2f6fe0'],SN=['rosso','blu'];
 const CARDS=[['Tigre',[[2,0],[-1,0]]],['Granchio',[[1,0],[0,-2],[0,2]]],['Gru',[[1,-1],[1,1],[-1,0]]],['Drago',[[1,-2],[1,2],[-1,-1],[-1,1]]],['Croce',[[1,0],[-1,0],[0,-1],[0,1]]]];
 const HOME=[[0,2],[6,2]];
 const KJ={title:'Carta Janggi',maxP:2,defCfg:()=>({fill:2,tMove:60,tOrd:60}),
-  settings:(c,h)=>sel(c,h,[['tMove','Tempo per mossa',[[30,'30 secondi'],[60,'1 minuto'],[90,'1 minuto e mezzo (show)']]],['tOrd','Tempo per ordinare le carte',[[30,'30 secondi'],[60,'1 minuto'],[90,'1 minuto e mezzo']]]]),
+  settings:(c,h)=>sel(c,h,[['tMove','Tempo per mossa',tOpts(TQ,90)],['tOrd','Tempo per ordinare le carte',tOpts(TQ,null)]]),
   fillText:G=>'Uno contro uno · al meglio di 3'+(G.players.length<2?' · un bot completerà il tavolo':'')};
 GAMES.kj=KJ;
 const V={gid:null,sel:null,ord:null,key:null,seq:0};
@@ -5697,7 +5768,7 @@ KJ.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){KJ.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -5705,7 +5776,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -5821,7 +5892,7 @@ const BOARDS=[
  ['##......','##......','...#....','...#....','...#....','...#....','......##','......##'],
  ['.......','..#....','.#...#.','....#..','...#...','..#....','.......']];
 const CL={title:'Collega i colori',maxP:2,defCfg:()=>({fill:2,tTurn:90,tProve:180}),
-  settings:(c,h)=>sel(c,h,[['tTurn','Tempo per turno',[[60,'1 minuto'],[90,'1 minuto e mezzo'],[180,'3 minuti (show)']]],['tProve','Tempo per la dimostrazione',[[120,'2 minuti'],[180,'3 minuti'],[300,'5 minuti (show)']]]]),
+  settings:(c,h)=>sel(c,h,[['tTurn','Tempo per turno',tOpts([30,45,60,90,120,180,300,600],180)],['tProve','Tempo per la dimostrazione',tOpts([60,120,180,300,600,900],300)]]),
   fillText:G=>'Uno contro uno · primo a 3 punti'+(G.players.length<2?' · un bot completerà il tavolo':'')};
 GAMES.cl=CL;
 const V={gid:null,pend:[],letter:null,paths:{},cur:null,key:null,err:null};
@@ -5992,7 +6063,7 @@ CL.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){CL.vie
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -6000,7 +6071,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -6086,7 +6157,7 @@ if(!window.__clp){window.__clp=1;
 
 const OPS=['+','-','×','÷','^','='],KEYS=['0','1','2','3','4','5','6','7','8','9','+','-','×','÷','^','='];
 const SE={title:'Semaforo delle equazioni',maxP:2,defCfg:()=>({fill:2,tSet:600,tGuess:300}),
-  settings:(c,h)=>sel(c,h,[['tSet','Tempo per scrivere l\'equazione',[[180,'3 minuti'],[300,'5 minuti'],[600,'10 minuti']]],['tGuess','Tempo per indovinare (ogni tentativo)',[[60,'1 minuto'],[120,'2 minuti'],[300,'5 minuti']]]]),
+  settings:(c,h)=>sel(c,h,[['tSet','Tempo per scrivere l\'equazione',tOpts([60,120,180,300,600,900,1200],null)],['tGuess','Tempo per indovinare (ogni tentativo)',tOpts([30,60,120,180,300,600],null)]]),
   fillText:G=>'Uno contro uno'+(G.players.length<2?' · un bot completerà il tavolo':'')};
 GAMES.se=SE;
 const V={gid:null,cells:[],key:null};
@@ -6183,7 +6254,7 @@ document.addEventListener('keydown',e=>{if(S.game!=='se'||!G||$('s-se').classLis
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -6191,7 +6262,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -6280,7 +6351,7 @@ const DECK=(()=>{const d=[];for(let v=1;v<=10;v++)for(let k=0;k<4;k++)d.push(v);
 const TN=['','Carta alta','Coppia','Doppia coppia','Tris','Scala','Full','Poker'];
 const NARROW={2:[[22,40],[78,40]],3:[[20,52],[50,10],[80,52]],4:[[19,56],[26,18],[74,18],[81,56]],5:[[18,58],[22,30],[50,8],[78,30],[82,58]],6:[[18,60],[18,34],[36,9],[64,9],[82,34],[82,60]]};
 const PK={title:'Poker Killer',maxP:6,defCfg:()=>({fill:5,mode:'show',chips:60,tAct:30}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['mode','Modalità',[['show','Show: salvo a quota, l\'ultimo è eliminato'],['classic','Classica: vince chi prende tutte le fiche']]],['chips','Fiche a testa',[[20,'20'],[40,'40'],[60,'60 (show)'],[80,'80'],[100,'100'],[150,'150'],[200,'200']]],['tAct','Tempo per decidere',[[20,'20 secondi'],[30,'30 secondi'],[60,'1 minuto']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[2,'2'],[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['mode','Modalità',[['show','Show: salvo a quota, l\'ultimo è eliminato'],['classic','Classica: vince chi prende tutte le fiche']]],['chips','Fiche a testa',[[20,'20'],[40,'40'],[60,'60 (show)'],[80,'80'],[100,'100'],[150,'150'],[200,'200']]],['tAct','Tempo per decidere',tOpts(TQ,null)]]),
   fillText:fillT};
 GAMES.pk=PK;
 const V={gid:null,raise:null,key:null,sn:{t:null,k:null},gift:null,seen:new Set(),seenNext:new Set(),chH:undefined,fr:{},winA:null,safeA:new Set()};
@@ -6327,6 +6398,10 @@ function newHand(){const act=G.players.filter(p=>!p.safe&&!p.out&&p.chips>0);if(
 function plan(){G.botAt={};const now=Date.now();if(G.turn){const p=P(G.turn);if(p&&p.bot)G.botAt[p.pid]=now+rnd(1400,3800)*SP}}
 
 /* ---- giri di puntate ---- */
+/* rilanci rapidi: un tocco e la puntata parte */
+const quickRaise=(c,lvl,pot)=>{const opts=[],add=(to,l)=>{to=Math.min(c,to);if(to>lvl&&to<c&&!opts.some(o=>o[0]===to))opts.push([to,l])};
+  add(lvl+2,'+2');add(lvl+5,'+5');add(lvl+10,'+10');if(pot>0){add(lvl+Math.ceil(pot/2),'½ piatto');add(lvl+pot,'Piatto')}
+  return'<div class="ctquick"><span class="mute small">Rilancio rapido</span>'+opts.map(([to,l])=>'<button class="sm" data-rq="'+to+'" title="Rilancia a '+to+'">'+l+' <small>('+to+')</small></button>').join('')+'<button class="sm allin" data-rq="'+c+'" title="Punta tutto quello che si può in questo giro">All-in '+c+'</button></div>'};
 const roundCap=()=>{const l=inHand();return l.length?G.capV-(l[0].ch-l[0].cb):0};
 function startBet(which){G.stage=which;G.lvl=0;inHand().forEach(p=>p.cb=0);G.need=ord().map(p=>p.pid);
   if(inHand().length<2){endBet();return}
@@ -6375,7 +6450,7 @@ function afterHand(){if(classic()){const bust=G.players.filter(p=>!p.out&&p.chip
     say(p.name+' arriva a '+(G.T+extra)+' fiche, ne restituisce '+G.T+' ed è salvo'+(extra?': ha '+extra+(extra===1?' fiche':' fiche')+' da regalare.':'.'));if(extra)G.gifts.push({pid:p.pid,n:extra})});
   nextGift()}
 function nextGift(){const rec=G.players.filter(p=>!p.safe&&!p.out);
-  if(G.gifts.length&&rec.length>1){const gf=G.gifts[0];G.stage='gift';G.turn=gf.pid;setT(Math.max(30,G.cfg.tAct));plan();return}
+  if(G.gifts.length&&rec.length>1){const gf=G.gifts[0];G.stage='gift';G.turn=gf.pid;setT(G.cfg.tAct?Math.max(30,G.cfg.tAct):0);plan();return}
   if(G.gifts.length&&rec.length===1){G.gifts.forEach(gf=>{rec[0].chips+=gf.n});G.gifts=[]}
   G.gifts=[];G.turn=null;
   const left=G.players.filter(p=>!p.safe&&!p.out);if(left.length<=1||left.filter(p=>p.chips>0).length<2){finish();return}newHand()}
@@ -6494,7 +6569,7 @@ PK.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){PK.vie
     const handLine='<div class="pkmine">'+me.hand.map(v=>cardH(v,'mine big')).join('')+'<div><small class="mute">La tua mano ora</small><b class="pkmy">'+esc(lab(myH))+'</b></div></div>';
     if(betting){const my=G.turn===myPid,toCall=G.lvl-me.cb,c=roundCap();if(V.raise==null||V.raise<=G.lvl)V.raise=Math.min(c,G.lvl+1);
       h='<div class="phead"><h2>'+(me.fold?'Hai lasciato la mano':my?'Tocca a te puntare':'Punta '+esc(P(G.turn).name))+'</h2>'+tmr('pk-tt')+'</div>'+handLine+'<p class="mute small">'+(stg==='bet1'?'Primo giro di puntate: le ultime due carte comuni arrivano dopo.':'Ultimo giro di puntate. Poi si dichiarano le combinazioni da colpire.')+'</p>';
-      if(my&&!me.fold)h+='<div class="row"><button id="pk-fold">Fold</button><button class="pri" id="pk-call">'+(toCall>0?'Vedo ('+toCall+')':'Check')+'</button>'+(c>G.lvl?'<span class="ctraise"><button class="sm" id="pk-rm" aria-label="Meno">−</button><b>'+V.raise+'</b><button class="sm" id="pk-rp" aria-label="Più">+</button><button id="pk-raise">'+(G.lvl?'Rilancio a ':'Punto ')+V.raise+'</button></span>':'')+'</div><p class="mute small">Puntata più alta del giro: '+G.lvl+'. Nessuno può puntare più delle fiche di chi ne ha meno: in questo giro al massimo '+c+'.</p>'}
+      if(my&&!me.fold)h+='<div class="row"><button id="pk-fold">Fold</button><button class="pri" id="pk-call">'+(toCall>0?'Vedo ('+toCall+')':'Check')+'</button>'+(c>G.lvl?'<span class="ctraise"><button class="sm" id="pk-rm" aria-label="Meno">−</button><b>'+V.raise+'</b><button class="sm" id="pk-rp" aria-label="Più">+</button><button id="pk-raise">'+(G.lvl?'Rilancio a ':'Punto ')+V.raise+'</button></span>':'')+'</div>'+(my&&!me.fold&&c>G.lvl?quickRaise(c,G.lvl,G.pot):'')+'<p class="mute small">Puntata più alta del giro: '+G.lvl+'. Nessuno può puntare più delle fiche di chi ne ha meno: in questo giro al massimo '+c+'.</p>'}
     else if(stg==='snipe'){const my=G.turn===myPid,done=inHand().filter(q=>q.snipe);
       h='<div class="phead"><h2>'+(me.fold?'Sniping':my?'Scegli la combinazione da colpire':'Sceglie '+esc(P(G.turn).name))+'</h2>'+tmr('pk-tt')+'</div>'+(me.fold?'':handLine);
       if(my&&!me.fold){const s=V.sn;h+='<p class="mute small">Se qualcuno ha esattamente questa combinazione, la sua mano finisce all\'ultimo posto.</p><div class="pktypes">'+[7,6,5,4,3,2,1].map(t=>'<button class="sm'+(s.t===t?' on':'')+'" data-st="'+t+'">'+TN[t]+'</button>').join('')+'</div>'
@@ -6508,6 +6583,7 @@ PK.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){PK.vie
   if(over){again(PK,'pk-again');return}
   on('pk-fold',()=>{sfx('tick');act({t:'bet',k:'fold'})});on('pk-call',()=>{sfx('coin');act({t:'bet',k:'call'})});
   on('pk-rm',()=>{V.raise=Math.max(G.lvl+1,V.raise-1);PK.render()});on('pk-rp',()=>{V.raise=Math.min(roundCap(),V.raise+1);PK.render()});on('pk-raise',()=>{sfx('coin');act({t:'bet',k:'raise',to:V.raise})});
+  $('pk-panel').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{sfx('coin');act({t:'bet',k:'raise',to:+b.dataset.rq})});
   $('pk-panel').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const t=+b.dataset.st;V.sn.t=t;if(V.sn.k&&(V.sn.k<KR[t][0]||V.sn.k>KR[t][1]))V.sn.k=null;sfx('tick');PK.render()});
   $('pk-panel').querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{V.sn.k=+b.dataset.sk;sfx('tick');PK.render()});
   on('pk-shoot',()=>{if(!k_ok(V.sn))return;sfx('bang');act({t:'snipe',st:V.sn.t,sk:V.sn.k})});
@@ -6523,7 +6599,7 @@ const toAct=c=>({t:'snipe',st:c.t,sk:c.k});
 {
 const SP=/fast/.test(location.hash)?0.06:1;
 const R=n=>Math.random()*n|0,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[R(a.length)];
-let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+s*1000*SP};
+let G;const g=()=>G=S.G;const P=pid=>G.players.find(p=>p.pid===pid);const say=t=>G.log.push(t);const setT=s=>{G.endsAt=Date.now()+(s>0?s*1000*SP:NOLIM)};
 const isMe=pid=>pid===myPid;
 const BOTN=['Bot Seok','Bot Hana','Bot Jun','Bot Mira','Bot Taek','Bot Rin','Bot Ido','Bot Yuri'];
 const gidN=()=>Math.random().toString(36).slice(2);
@@ -6531,7 +6607,7 @@ const sel=(c,host,list)=>list.map(([k,l,o])=>'<label class="f">'+l+'<select data
 const seat=max=>{const ps=G.players.slice(0,max);let b=0;while(ps.length<G.cfg.fill&&b<BOTN.length){const id='bot'+b;if(!ps.some(p=>p.pid===id))ps.push({pid:id,name:BOTN[b],bot:true});b++}return ps};
 const fillT=G=>G.players.length+(G.players.length===1?' giocatore':' giocatori')+(G.players.length<G.cfg.fill?' · '+(G.cfg.fill-G.players.length)+' bot completeranno il tavolo':'');
 const remOf=()=>{if(!S.G||S.G.phase!=='play')return 0;return S.isHost?S.G.endsAt-Date.now():(S.G.rem||0)-(Date.now()-S.recvAt)};
-const fmtS=s=>s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
+const fmtS=s=>s>1e7?'∞':s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s);
 const clkEl=(id,warnAt)=>{const el=$(id);if(!el||!G||G.phase!=='play')return;const s=Math.ceil(Math.max(0,remOf())/1000);el.textContent=fmtS(s);const w=el.closest('.timer');if(w)w.classList.toggle('warn',s<=(warnAt==null?5:warnAt))};
 const tmr=id=>'<span class="timer"><span class="tt" id="'+id+'"></span></span>';
 const again=(GM,id)=>{const ag=$(id);if(ag)ag.onclick=()=>{S.G={phase:'lobby',cfg:G.cfg,players:G.players.filter(p=>!p.bot).map(p=>({pid:p.pid,name:p.name,bot:false}))};GM.reset();if(!S.code)GM.start();sync()}};
@@ -6620,7 +6696,7 @@ const COL=['R','Y','G','B','P'],CN={R:'rosse',Y:'gialle',G:'verdi',B:'blu',P:'vi
 const DECK=(()=>{const d=[];COL.concat('W').forEach(c=>{for(let i=0;i<10;i++)d.push(c)});return d})();
 const NARROW={2:[[22,40],[78,40]],3:[[20,52],[50,10],[80,52]],4:[[19,56],[26,18],[74,18],[81,56]],5:[[18,58],[22,30],[50,8],[78,30],[82,58]],6:[[18,60],[18,34],[36,9],[64,9],[82,34],[82,60]]};
 const DB={title:'Dubbio e scommessa',maxP:6,defCfg:()=>({fill:5,cur:'mon',tok:6,tAct:60}),
-  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['cur','Si gioca con',[['mon','Monete'],['fic','Fiche da poker']]],['tok','Monete o fiche a testa',[[4,'4'],[6,'6 (come nello show)'],[10,'10'],[15,'15'],[20,'20'],[30,'30'],[50,'50']]],['tAct','Tempo per decidere',[[30,'30 secondi'],[60,'1 minuto'],[180,'3 minuti (show)']]]]),
+  settings:(c,h)=>sel(c,h,[['fill','Giocatori con bot',[[3,'3'],[4,'4'],[5,'5 (come nello show)'],[6,'6']]],['cur','Si gioca con',[['mon','Monete'],['fic','Fiche da poker']]],['tok','Monete o fiche a testa',[[4,'4'],[6,'6 (come nello show)'],[10,'10'],[15,'15'],[20,'20'],[30,'30'],[50,'50']]],['tAct','Tempo per decidere',tOpts(TQ,180)]]),
   fillText:fillT};
 GAMES.db=DB;
 const V={gid:null,key:null,c:null,n:null,g:1,f:0,seen:new Set(),seenNext:new Set(),revA:null};
@@ -6675,7 +6751,7 @@ function reveal(){const c=G.cur,cnt=alive().reduce((a,p)=>a+p.cards.filter(x=>x=
 function settle(w,l,shown){const d=G.duel,ls=l.pid===d.a?d.sa:d.sb;const g=Math.min(ls.g|0,l.tok),f=Math.min(ls.f|0,fiche(l));
   l.tok-=g;w.tok+=g+f;l.slots-=f;G.duel.res={w:w.pid,l:l.pid,g,f,shown};
   say(w.name+' vince '+stTxt({g,f})+(f?': '+l.name+' riceverà '+(f===1?'una carta':f+' carte')+' in meno.':'.'));
-  G.starter=idx(l.pid);G.stage='rev';G.turn=null;setT(shown?9:5);G.botAt={}}
+  G.starter=idx(l.pid);G.stage='rev';G.turn=null;setT(shown?4+alive().length*1.25:5);G.botAt={}}
 function elim(){const gone=alive().filter(p=>p.tok<=0);gone.forEach(p=>{p.out=true;p.tok=0;G.outs.push(p.pid);say(p.name+' resta senza '+GW(2)+' ed è eliminato.')});
   if(gone.length&&G.players[G.starter].out)G.starter=prevAlive(G.starter);
   if(alive().length<=G.left){finish();return true}return false}
@@ -6735,6 +6811,11 @@ const cardH=(c,cls,nw)=>'<span class="dbc'+(c?' c'+c:' back')+(nw?' nw':'')+(cls
 const sw=c=>'<span class="dbsw c'+c+'"></span>';
 const tokH=(n,sz)=>'<span class="dbtok'+(sz?' '+sz:'')+(FIC()?' fic':'')+'" title="'+n+' '+GW(n)+'"><i></i><b>'+n+'</b></span>';
 const ficheH=n=>'<span class="dbfi" title="'+n+' '+CW(n)+'">'+'<i></i>'.repeat(Math.min(4,n))+'<b>'+n+'</b></span>';
+/* puntata davanti al giocatore: pila di monete/fiche e carte coperte messe in gioco */
+const pileH=(st,cls)=>{if(!st||!(st.g||st.f))return'';const g=st.g|0,f=st.f|0;let h='<div class="dbbet'+(cls?' '+cls:'')+'">';
+  if(g){h+='<span class="dbpile'+(FIC()?' fic':'')+'">'+'<i></i>'.repeat(Math.min(g,8))+'</span><b>'+g+'</b>'}
+  if(f){h+='<span class="dbcbk">'+'<i></i>'.repeat(Math.min(f,4))+'</span><b>'+f+'</b>'}
+  return h+'</div>'};
 const stH=s=>s?(s.g?tokH(s.g,'sm'):'')+(s.f?ficheH(s.f):''):'';
 DB.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){DB.view();V.gid=G.id}
   const over=G.phase==='over',me=P(myPid),stg=G.stage,shown=stg==='rev'&&G.duel&&G.duel.res&&G.duel.res.shown;
@@ -6744,20 +6825,34 @@ DB.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){DB.vie
   const n=G.players.length,narrow=matchMedia('(max-width:600px)').matches;V.seenNext=new Set();
   const nwK=k=>{const nw=!V.seen.has(k)&&V.seen.size>0;V.seenNext.add(k);return nw};
   const cnt=shown&&G.cur?G.cur.c:null;
+  /* rivelazione a turno: un giocatore alla volta, a partire da chi ha fatto la stima */
+  let rvSeen=null,rvCount=0,rvDone=!shown;
+  if(shown){const rk='rv'+G.round+(G.cur?G.cur.by+G.cur.n+G.cur.c:'');if(V.rvK!==rk){V.rvK=rk;V.rvT0=performance.now();V.rvLast=-1}
+    const pl=G.players.filter(p=>!p.out&&p.cards.length),bi=Math.max(0,pl.findIndex(p=>p.pid===G.cur.by)),ord=pl.slice(bi).concat(pl.slice(0,bi));
+    const STEP=1150,T0=700,el=performance.now()-V.rvT0,k=RM?ord.length:Math.max(0,Math.min(ord.length,Math.floor((el-T0)/STEP)+1));
+    rvSeen=new Set(ord.slice(0,k).map(p=>p.pid));ord.slice(0,k).forEach(p=>p.cards.forEach(c=>{if(c===cnt||c==='W')rvCount++}));rvDone=k>=ord.length;
+    if(k!==V.rvLast){if(V.rvLast>=0&&k>0)sfx(rvDone?(G.rev&&G.rev.ok?'coin':'bang'):'tick');V.rvLast=k}
+    clearTimeout(V.rvTm);if(!rvDone)V.rvTm=setTimeout(()=>{if(S.G&&S.G.stage==='rev')DB.render()},Math.max(30,T0+k*STEP-el+10))}
+  const pay=stg==='rev'&&rvDone&&G.duel&&G.duel.res?{w:G.duel.res.w,l:G.duel.res.l,n:(G.duel.res.g|0)+(G.duel.res.f|0)}:null;
   const seatsH=G.players.map((p,i)=>{const a=Math.PI*(1-(i+.5)/n);let x=50+40*Math.cos(a),y=88-66*Math.sin(a);if(narrow&&NARROW[n]){[x,y]=NARROW[n][i]}
     const mine=isMe(p.pid),d=G.duel,inDuel=d&&(d.a===p.pid||d.b===p.pid)&&(stg==='duel'||stg==='rev'),stake=d&&inDuel?(d.a===p.pid?d.sa:d.sb):G.cur&&G.cur.by===p.pid&&stg!=='rev'?G.cur.st:null;
-    const res=stg==='rev'&&d&&d.res?(d.res.w===p.pid?'<span class="dbres win">vince</span>':d.res.l===p.pid?'<span class="dbres lose">perde</span>':''):'';
-    const rk=stake&&stake.f?Math.min(stake.f,fiche(p)):mine&&G.turn===myPid&&V.f&&!over?Math.min(V.f,fiche(p)):0;const slots=Array.from({length:5},(_,k)=>{if(k>=p.slots)return'<span class="dbslot gone" title="Carta persa"></span>';const c=p.cards[k];const vis=c!=null&&(mine||shown);
-      const hit=cnt&&vis&&(c===cnt||c==='W');return'<span class="dbslot'+(k===0?' res':'')+(k>=p.slots-rk?' risk':'')+'"'+(k>=p.slots-rk?' title="In gioco nella puntata"':k===0?' title="Questa carta non si può puntare"':'')+'>'+(p.out?'':cardH(vis?c:null,(mine&&!shown?'mine':'')+(hit?' hit':'')+(shown&&vis&&!hit?' dim':''),nwK(G.round+':'+p.pid+':'+k+':'+(vis?c:'b'))))+'</span>'}).join('');
-    return'<div class="ctseat dbseat'+(G.turn===p.pid?' turn':'')+(p.out?' out':'')+(mine?' me':'')+(inDuel?' dbduel':'')+'" data-pid="'+esc(p.pid)+'" style="left:'+x+'%;top:'+y+'%;--ax:'+(x>80?-86:x<20?-14:-50)+'%">'
+    const res=stg==='rev'&&rvDone&&d&&d.res?(d.res.w===p.pid?'<span class="dbres win">vince</span>':d.res.l===p.pid?'<span class="dbres lose">perde</span>':''):'';
+    const rk=stake&&stake.f?Math.min(stake.f,fiche(p)):mine&&G.turn===myPid&&V.f&&!over?Math.min(V.f,fiche(p)):0;const slots=Array.from({length:5},(_,k)=>{if(k>=p.slots)return'<span class="dbslot gone" title="Carta persa"></span>';const c=p.cards[k];const opened=shown&&rvSeen&&rvSeen.has(p.pid),vis=c!=null&&(mine||opened);
+      const hit=cnt&&vis&&opened&&(c===cnt||c==='W');return'<span class="dbslot'+(k===0?' res':'')+(k>=p.slots-rk?' risk':'')+'"'+(k>=p.slots-rk?' title="In gioco nella puntata"':k===0?' title="Questa carta non si può puntare"':'')+'>'+(p.out?'':cardH(vis?c:null,(mine&&!shown?'mine':'')+(hit?' hit':'')+(opened&&!mine?' flp':'')+(shown&&vis&&!hit?' dim':''),nwK(G.round+':'+p.pid+':'+k+':'+(vis?c:'b'))))+'</span>'}).join('');
+    return'<div class="ctseat dbseat'+(G.turn===p.pid?' turn':'')+(p.out?' out':'')+(mine?' me':'')+(inDuel&&!pay?' dbduel':'')+(pay&&pay.w===p.pid?' dbwon':'')+(pay&&pay.l===p.pid?' dblost':'')+'" data-pid="'+esc(p.pid)+'" style="left:'+x+'%;top:'+y+'%;--ax:'+(x>80?-86:x<20?-14:-50)+'%">'
       +(i===G.starter&&!over&&!p.out?'<span class="pkd" title="Comincia il round">1</span>':'')
       +'<div class="ctname">'+av(p.pid,p.name)+'<b>'+esc(p.name)+'</b></div><div class="dbslots">'+slots+'</div>'
       +'<div class="ctinfo">'+(p.out?'<small>eliminato</small>':tokH(p.tok))+'</div>'
-      +(stake?'<div class="dbstake'+(nwK('st'+G.round+p.pid+stv(stake))?' nw':'')+'">'+stH(stake)+'</div>':'')+res+'</div>'}).join('');
+      +(stake&&narrow?'<div class="dbstake'+(nwK('st'+G.round+p.pid+stv(stake))?' nw':'')+'">'+stH(stake)+'</div>':'')+res+(pay&&pay.w===p.pid?'<span class="dbdelta up">+'+pay.n+'</span>':pay&&pay.l===p.pid?'<span class="dbdelta dn">−'+pay.n+'</span>':'')+'</div>'
+      +(stake&&!narrow?'<div class="dbspot'+(pay?' paid':'')+(nwK('sp'+G.round+p.pid+stv(stake))?' nw':'')+'" data-pid="'+esc(p.pid)+'" style="left:'+(x+(50-x)*.12).toFixed(1)+'%;top:calc('+y.toFixed(1)+'% + 74px)">'+pileH(stake)+'</div>':'')}).join('');
   let mid='';
-  if(G.cur&&!over){const c=G.cur;mid='<div class="dbclaim'+(nwK('cl'+G.round+c.by+c.n+c.c)?' nw':'')+(stg==='rev'?(G.rev&&G.rev.ok?' ok':G.rev?' ko':''):'')+'"><small>'+esc(P(c.by).name)+' stima</small><div>'+sw(c.c)+'<b>'+c.n+'</b></div><small>'+(c.n===1?CN1[c.c]:CN[c.c])+' o arcobaleno</small>'+(stg==='rev'&&G.rev?'<em>sul tavolo: '+G.rev.cnt+'</em>':'')+'</div>'}
+  if(G.cur&&!over){const c=G.cur;mid='<div class="dbclaim'+(nwK('cl'+G.round+c.by+c.n+c.c)?' nw':'')+(stg==='rev'&&rvDone?(G.rev&&G.rev.ok?' ok':G.rev?' ko':''):'')+'"><small>'+esc(P(c.by).name)+' stima</small><div>'+sw(c.c)+'<b>'+c.n+'</b></div><small>'+(c.n===1?CN1[c.c]:CN[c.c])+' o arcobaleno</small>'+(stg==='rev'&&G.rev?(shown?'<em class="dbcount'+(rvDone?' fin':'')+'">sul tavolo: <span data-k="rc'+rvCount+'" class="dbcn">'+rvCount+'</span>'+(rvDone?'':'…')+'</em>':'<em>sul tavolo: '+G.rev.cnt+'</em>'):'')+'</div>'}
   else if(!over)mid='<div class="dbclaim empty"><small>Nessuna stima</small><div><b>?</b></div><small>'+totCards()+' carte sul tavolo</small></div>';
+  if(!over&&G.duel&&(stg==='duel'||stg==='rev')&&!pay){const d=G.duel,g=(d.sa.g|0)+(d.sb.g|0),f=(d.sa.f|0)+(d.sb.f|0);mid+='<div class="dbpot"><small>In palio</small>'+pileH({g,f},'pot')+'</div>'}
+  if(pay){const r=G.duel.res,wn=P(r.w).name,ln=P(r.l).name;mid='<div class="dbwin'+(r.w===myPid?' me':r.l===myPid?' lost':'')+'" data-k="win'+G.round+'"><small>'+(r.shown?(G.rev&&G.rev.ok?'La stima era giusta':'La stima era sbagliata'):esc(ln)+' passa')+'</small><b>'+(r.w===myPid?'Hai vinto':esc(wn)+' vince')+'</b><span>'+(r.l===myPid?'Hai perso ':'prende da '+esc(ln)+' ')+stTxt({g:r.g,f:r.f})+'</span></div>'}
   morph($('db-table'),'<div class="pkfelt"><div class="pkmid">'+mid+'</div></div>'+seatsH);
+  if(pay&&V.payK!==V.rvK+'|'+G.round){V.payK=V.rvK+'|'+G.round;const tb=$('db-table');requestAnimationFrame(()=>{const to=tb.querySelector('.dbseat[data-pid="'+pay.w+'"]');
+      tb.querySelectorAll('.dbspot').forEach(sp=>chipFly(sp,to,Math.min(8,Math.max(2,pay.n)),FIC()?'pk':'',0));sfx('coin')})}
   V.seenNext.add('_');V.seen=V.seenNext;
   morph($('db-seats'),alive().concat(G.outs.slice().reverse().map(P)).map(p=>seatHTML(p,{cur:G.turn===p.pid,cls:p.out?'out':'',right:'<span class="pen up">'+p.tok+'</span>',line:p.out?st('eliminato','dim'):'<span class="mute small">'+p.slots+' carte · '+fiche(p)+' puntabili</span>'})).join('')
     +'<div class="pkranks dbleg"><h4>Mazzo</h4>'+COL.concat('W').map(c=>'<div>'+sw(c)+'<b>'+(c==='W'?'Arcobaleno (jolly)':CN[c][0].toUpperCase()+CN[c].slice(1))+'</b><span>10</span></div>').join('')+'</div>');
@@ -6781,6 +6876,7 @@ DB.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){DB.vie
     h='<div class="phead"><h2>Sfida: '+esc(P(d.b).name)+' dubita di '+esc(P(d.a).name)+'</h2>'+tmr('db-tt')+'</div><p>Stima in gioco: <b>'+claim(G.cur)+'</b>. Puntate: '+esc(P(d.a).name)+' '+stv(d.sa)+' · '+esc(P(d.b).name)+' '+stv(d.sb)+'.</p>'+(inD?myCards:'');
     if(my){h+=stakeCtl('Tu punti')+'<div class="row"><button id="db-fold">Passo</button><button class="pri" id="db-see"'+(V.g+V.f===stv(ot)||V.g+V.f===cap(me)&&cap(me)<stv(ot)?'':' disabled')+'>Vedo '+Math.min(stv(ot),cap(me))+'</button><button id="db-raise"'+(V.g+V.f>stv(ot)?'':' disabled')+'>Rilancio a '+(V.g+V.f)+'</button></div><p class="mute small">Se passi, perdi quello che hai puntato senza scoprire le carte. Ogni carta persa è una carta in meno dal round dopo.</p>'}
     else h+='<p class="mute">'+esc(P(G.turn).name)+' sta decidendo.</p>'}
+  else if(stg==='rev'&&!rvDone){h='<div class="phead"><h2>Si scoprono le carte</h2>'+tmr('db-tt')+'</div><p>Un giocatore alla volta gira le sue carte: conta le '+CN[G.cur.c]+' e gli arcobaleni. La stima è '+claim(G.cur)+'.</p>'}
   else if(stg==='rev'){const d=G.duel,r=d.res;h='<div class="phead"><h2>'+(r.w===myPid?'Hai vinto la sfida':esc(P(r.w).name)+' vince la sfida')+'</h2>'+tmr('db-tt')+'</div><p>'+(r.shown?'Sul tavolo ci sono <b>'+G.rev.cnt+'</b> carte '+CN[G.cur.c]+' o arcobaleno: la stima era '+claim(G.cur)+'.':esc(P(r.l).name)+' ha passato: le carte restano coperte.')+' '+esc(P(r.w).name)+' prende '+stTxt({g:r.g,f:r.f})+'.</p>'}
   if(!over&&me&&!me.out)h+='<div class="dbbuy"><span class="mute small">Ricevi '+me.slots+' carte a round: più carte vedi, meglio stimi.</span><button class="sm" id="db-buy"'+(me.slots>=5||me.tok<=1?' disabled':'')+'>Ricompra una carta ('+UN1()+')</button></div>';
   morph($('db-panel'),h);
