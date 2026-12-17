@@ -1478,6 +1478,7 @@ body.rgdragging,body.rgdragging *{cursor:grabbing!important;user-select:none;-we
 .dbdelta.up{background:#ffcf5c;color:#2a1c00}.dbdelta.dn{background:#e3293f;color:#fff}
 @keyframes dbdelta{from{transform:translateY(10px) scale(.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.dbwin,.dbseat.dbwon,.dbseat.dblost,.dbdelta,.dbspot.nw{animation:none}}
+.dbskip{margin-top:12px;align-items:center;gap:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 a.brand{color:inherit;text-decoration:none;border-radius:8px;outline-offset:4px;transition:opacity .15s}a.brand:hover{opacity:.85}a.brand:hover .mark{transform:rotate(-8deg) scale(1.06)}a.brand .mark{transition:transform .2s ease}a.brand:focus-visible{outline:2px solid #c8102e}
 button[aria-disabled=true]{cursor:default}.csgrid.ro .cscard{pointer-events:none;cursor:default}.csgrid.full .cscard:not(.sel){cursor:not-allowed;opacity:.6}
@@ -5802,7 +5803,7 @@ function reveal(){const c=G.cur,cnt=alive().reduce((a,p)=>a+p.cards.filter(x=>x=
 function settle(w,l,shown){const d=G.duel,ls=l.pid===d.a?d.sa:d.sb;const g=Math.min(ls.g|0,l.tok),f=Math.min(ls.f|0,fiche(l));
   l.tok-=g;w.tok+=g+f;l.slots-=f;G.duel.res={w:w.pid,l:l.pid,g,f,shown};
   say(w.name+' vince '+stTxt({g,f})+(f?': '+l.name+' riceverà '+(f===1?'una carta':f+' carte')+' in meno.':'.'));
-  G.starter=idx(l.pid);G.stage='rev';G.turn=null;setT(shown?4+alive().length*1.25:5);G.botAt={}}
+  G.starter=idx(l.pid);G.stage='rev';G.turn=null;G.skip={};/* fine round: 20 secondi dopo la scoperta delle carte, si può saltare */setT((shown?1.5+alive().length*1.15:0)+20);G.botAt={}}
 function elim(){const gone=alive().filter(p=>p.tok<=0);gone.forEach(p=>{p.out=true;p.tok=0;G.outs.push(p.pid);say(p.name+' resta senza '+GW(2)+' ed è eliminato.')});
   if(gone.length&&G.players[G.starter].out)G.starter=prevAlive(G.starter);
   if(alive().length<=G.left){finish();return true}return false}
@@ -5817,6 +5818,7 @@ function buyAct(p){if(p.slots>=5)return'Ricevi già 5 carte.';if(p.tok<=1)return
 
 DB.apply=function(pid,a){g();if(!G||G.phase!=='play')return;const p=P(pid);if(!p||p.out)return;
   if(a.t==='buy')return buyAct(p);
+  if(a.t==='skip'){if(G.stage!=='rev')return;G.skip=G.skip||{};G.skip[pid]=1;if(G.players.filter(q=>!q.out&&!q.bot).every(q=>G.skip[q.pid]))afterRev();return}
   if(G.turn!==pid)return'Non è il tuo turno.';
   if(G.stage==='est'&&a.t==='est')return estAct(p,a);
   if(G.stage==='resp'&&a.t==='resp')return respAct(p,a);
@@ -5928,7 +5930,9 @@ DB.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){DB.vie
     if(my){h+=stakeCtl('Tu punti')+'<div class="row"><button id="db-fold">Passo</button><button class="pri" id="db-see"'+(V.g+V.f===stv(ot)||V.g+V.f===cap(me)&&cap(me)<stv(ot)?'':' disabled')+'>Vedo '+Math.min(stv(ot),cap(me))+'</button><button id="db-raise"'+(V.g+V.f>stv(ot)?'':' disabled')+'>Rilancio a '+(V.g+V.f)+'</button></div><p class="mute small">Se passi, perdi quello che hai puntato senza scoprire le carte. Ogni carta persa è una carta in meno dal round dopo.</p>'}
     else h+='<p class="mute">'+esc(P(G.turn).name)+' sta decidendo.</p>'}
   else if(stg==='rev'&&!rvDone){h='<div class="phead"><h2>Si scoprono le carte</h2>'+tmr('db-tt')+'</div><p>Un giocatore alla volta gira le sue carte: conta le '+CN[G.cur.c]+' e gli arcobaleni. La stima è '+claim(G.cur)+'.</p>'}
-  else if(stg==='rev'){const d=G.duel,r=d.res;h='<div class="phead"><h2>'+(r.w===myPid?'Hai vinto la sfida':esc(P(r.w).name)+' vince la sfida')+'</h2>'+tmr('db-tt')+'</div><p>'+(r.shown?'Sul tavolo ci sono <b>'+G.rev.cnt+'</b> carte '+CN[G.cur.c]+' o arcobaleno: la stima era '+claim(G.cur)+'.':esc(P(r.l).name)+' ha passato: le carte restano coperte.')+' '+esc(P(r.w).name)+' prende '+stTxt({g:r.g,f:r.f})+'.</p>'}
+  else if(stg==='rev'){const d=G.duel,r=d.res;h='<div class="phead"><h2>'+(r.w===myPid?'Hai vinto la sfida':esc(P(r.w).name)+' vince la sfida')+'</h2>'+tmr('db-tt')+'</div><p>'+(r.shown?'Sul tavolo ci sono <b>'+G.rev.cnt+'</b> carte '+CN[G.cur.c]+' o arcobaleno: la stima era '+claim(G.cur)+'.':esc(P(r.l).name)+' ha passato: le carte restano coperte.')+' '+esc(P(r.w).name)+' prende '+stTxt({g:r.g,f:r.f})+'.</p>';
+    if(me&&!me.out){const hs=G.players.filter(q=>!q.out&&!q.bot),rd=hs.filter(q=>G.skip&&G.skip[q.pid]).length,mine=G.skip&&G.skip[myPid];
+      h+='<div class="row dbskip"><button class="pri" id="db-skip"'+(mine?' disabled':'')+'>'+(mine?'Pronto':'Prossimo round')+'</button>'+(hs.length>1?'<span class="mute small">'+(mine?'Si parte quando sono pronti tutti: ':'Pronti: ')+rd+' su '+hs.length+'</span>':'')+'</div>'}}
   if(!over&&me&&!me.out)h+='<div class="dbbuy"><span class="mute small">Ricevi '+me.slots+' carte a round: più carte vedi, meglio stimi.</span><button class="sm" id="db-buy"'+(me.slots>=5||me.tok<=1?' disabled':'')+'>Ricompra una carta ('+UN1()+')</button></div>';
   morph($('db-panel'),h);
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
@@ -5937,6 +5941,7 @@ DB.render=function(){g();if(!G||G.phase==='lobby')return;if(V.gid!==G.id){DB.vie
   $('db-panel').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{V.c=b.dataset.c;sfx('tick');rr()});
   on('db-nm',()=>{V.n=Math.max(G.cur?G.cur.n+1:1,V.n-1);rr()});on('db-np',()=>{V.n=Math.min(totCards(),V.n+1);rr()});
   on('db-gm',()=>{V.g=Math.max(0,V.g-1);rr()});on('db-gp',()=>{V.g=Math.min(me.tok,V.g+1);rr()});on('db-fm',()=>{V.f=Math.max(0,V.f-1);rr()});on('db-fp',()=>{V.f=Math.min(fiche(me),V.f+1);rr()});
+  on('db-skip',()=>{sfx('tick');act({t:'skip'})});
   on('db-est',()=>{sfx('coin');act({t:'est',n:V.n,c:V.c,g:V.g,f:V.f})});
   on('db-acc',()=>{sfx('tick');act({t:'resp',k:'accept'})});on('db-dbt',()=>{sfx('bang');act({t:'resp',k:'doubt',g:V.g,f:V.f})});
   on('db-fold',()=>{sfx('tick');act({t:'duel',k:'fold'})});on('db-see',()=>{sfx('coin');act({t:'duel',k:'see',g:V.g,f:V.f})});on('db-raise',()=>{sfx('coin');act({t:'duel',k:'raise',g:V.g,f:V.f})});
